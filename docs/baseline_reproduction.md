@@ -35,8 +35,9 @@ The course requirements pin PyTorch 2.3.0, torchaudio 2.3.0, Lightning 1.8.6,
 and torchmetrics 0.11.4. Use a separate environment rather than replacing an
 existing environment. KenLM is imported by the upstream decoder module even
 when greedy decoding is selected. Its source build requires a C++ toolchain and
-CMake. If absent on an Ubuntu VM, install `build-essential`, `cmake`, and
-`python3-venv` through the OS package manager before setup.
+CMake and the Python development headers (`Python.h`). If absent on an Ubuntu VM,
+the setup script installs `build-essential`, `cmake`, `python3-venv`, and
+`python3-dev` through the OS package manager before building the dependencies.
 
 ## Single-subject data
 

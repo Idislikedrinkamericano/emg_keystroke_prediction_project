@@ -9,9 +9,9 @@ baseline_python="${BASELINE_PYTHON:-/usr/bin/python3}"
 "$baseline_python" -c 'import sys; print(sys.version); assert (3, 10) <= sys.version_info[:2] < (3, 12), "Use Python 3.10 or 3.11 for the course requirements"'
 nvidia-smi
 
-if ! command -v cmake >/dev/null || ! command -v c++ >/dev/null || ! "$baseline_python" -c 'import ensurepip' 2>/dev/null; then
+if ! command -v cmake >/dev/null || ! command -v c++ >/dev/null || ! "$baseline_python" -c 'import ensurepip; import sysconfig; from pathlib import Path; assert (Path(sysconfig.get_path("include")) / "Python.h").is_file()' 2>/dev/null; then
   sudo apt-get update
-  sudo apt-get install -y build-essential cmake python3-venv
+  sudo apt-get install -y build-essential cmake python3-venv python3-dev
 fi
 
 "$baseline_python" -m venv .venv
