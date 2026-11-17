@@ -62,9 +62,9 @@ We'll use the provided training, validation, and test splits, with the validatio
 
 ## Getting Started
 
-We're currently setting up the project and preparing to reproduce the provided baseline.
+The course baseline source is included in this repository. See the [baseline reproduction guide](docs/baseline_reproduction.md) for environment setup, data checks, a short smoke run, full training, and final evaluation.
 
-Once the initial setup is complete, we'll add instructions for installing dependencies, preparing the dataset, training models, and reproducing our experiments.
+Baseline reproduction is pending. No measured CER is claimed until a real training and evaluation run has completed.
 
 ## Acknowledgments
 
