@@ -1,0 +1,40 @@
+{
+  "mode": "train",
+  "started_at_utc": "2026-11-17T08:00:43.541891+00:00",
+  "seed": 1501,
+  "git_commit": "47d2461853d80279c7c822f966f6d5400a034c3a",
+  "git_dirty": false,
+  "upstream_commit": "376923bcb4892d8cddae0ca7cd3d472ae11d93aa",
+  "command": [
+    "/home/XiaoDing/emg_project/.venv/bin/python",
+    "-m",
+    "emg2qwerty.train",
+    "user=single_user",
+    "model=tds_conv_ctc",
+    "transforms=log_spectrogram",
+    "decoder=ctc_greedy",
+    "seed=1501",
+    "batch_size=32",
+    "num_workers=4",
+    "trainer.accelerator=gpu",
+    "trainer.devices=1",
+    "trainer.max_epochs=40",
+    "dataset.root=\"/home/XiaoDing/emg_project/data/89335547\"",
+    "hydra.run.dir=\"/home/XiaoDing/emg_project/logs/baseline-tds-40ep\"",
+    "+trainer.enable_progress_bar=False",
+    "+trainer.limit_test_batches=0"
+  ],
+  "data": {
+    "subject": "89335547",
+    "data_root": "/home/XiaoDing/emg_project/data/89335547",
+    "sessions": {
+      "train": 16,
+      "val": 1,
+      "test": 1
+    },
+    "hdf5_headers_checked": true
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "duration_seconds": 1787.6774654590001
+}

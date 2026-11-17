@@ -1,0 +1,24 @@
+{
+  "evaluated_checkpoint": "/home/XiaoDing/emg_project/logs/baseline-tds-40ep/checkpoints/epoch=35-step=4320.ckpt",
+  "sha256": "b697c50fea01eec8c9ec3433a0e9adf5baed76147070f56c38b8d47b6abbdfb8",
+  "bytes": 63587690,
+  "validation": [
+    {
+      "val/loss": 0.7421574592590332,
+      "val/CER": 22.817899703979492,
+      "val/IER": 6.468763828277588,
+      "val/DER": 2.1045634746551514,
+      "val/SER": 14.244572639465332
+    }
+  ],
+  "test": [
+    {
+      "test/loss": 0.7889782190322876,
+      "test/CER": 24.854116439819336,
+      "test/IER": 5.878539085388184,
+      "test/DER": 2.507024049758911,
+      "test/SER": 16.46855354309082
+    }
+  ],
+  "metric_units": "percent"
+}

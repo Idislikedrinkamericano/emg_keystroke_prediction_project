@@ -64,7 +64,7 @@ We'll use the provided training, validation, and test splits, with the validatio
 
 The course baseline source is included in this repository. See the [baseline reproduction guide](docs/baseline_reproduction.md) for environment setup, data checks, a short smoke run, full training, and final evaluation.
 
-Baseline reproduction is pending. No measured CER is claimed until a real training and evaluation run has completed.
+The first baseline reproduction is complete: subject `89335547`, 40 epochs, seed `1501`, greedy CTC decoding. Validation CER is **22.82%** and held-out test CER is **24.85%**. See the [measured results, configurations, and learning curves](results/tds_89335547_seed1501_40ep/README.md).
 
 ## Acknowledgments
 

@@ -1,0 +1,9 @@
+{
+  "archive_name": "baseline_run_backup.tar.gz",
+  "archive_bytes": 117843217,
+  "archive_sha256": "76ee59128f4ac0a4d4d3e6e6bc863c480503fef21c08726dceab7f63ef7b4638",
+  "selected_checkpoint_member": "emg_project/logs/baseline-tds-40ep/checkpoints/epoch=35-step=4320.ckpt",
+  "selected_checkpoint_sha256": "b697c50fea01eec8c9ec3433a0e9adf5baed76147070f56c38b8d47b6abbdfb8",
+  "local_copy": "E:\\247A\\baseline_runs\\2026-11-17\\baseline_run_backup.tar.gz",
+  "vm_copy": "/home/XiaoDing/baseline_run_backup.tar.gz"
+}

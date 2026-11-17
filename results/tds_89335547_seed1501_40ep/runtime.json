@@ -1,0 +1,9 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+  "torch": "2.3.0+cu121",
+  "cuda_runtime": "12.1",
+  "cudnn": 8902,
+  "gpu": "NVIDIA L4",
+  "gpu_memory_bytes": 23659151360
+}

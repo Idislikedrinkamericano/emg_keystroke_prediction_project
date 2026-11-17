@@ -10,8 +10,9 @@ unchanged. The root README describes our team project. Pretrained checkpoints an
 language-model binaries are not included; the first reproduction uses greedy CTC
 decoding and trains from scratch.
 
-**Status: pending real training and evaluation.** No example metric is a measured
-result for this project.
+**Status: reproduced.** The first 40-epoch run achieved **22.82% validation CER**
+and **24.85% held-out test CER**. See the [measured results and learning
+curves](../results/tds_89335547_seed1501_40ep/README.md) for the exact run records.
 
 ## Cloud prerequisites
 
@@ -106,7 +107,7 @@ This preserves the upstream test protocol: batch size one and the whole test
 session at once. Validation and test metrics are exported to `results.json`.
 
 Each run also saves `run_metadata.json`, `environment.txt`, `console.log`, and
-Hydra's resolved configuration under its run directory. Use a new directory for
+Hydra configuration snapshots under its run directory. Use a new directory for
 each run; the runner refuses to overwrite an existing run. A `--dry-run` prints
 the command without requiring downloaded data or starting training.
 
