@@ -23,17 +23,12 @@ working NVIDIA driver; they do not create a VM or alter billing settings.
 
 ## Environment
 
-Run from the repository root in a terminal on the GPU VM:
+Run from the repository root in a terminal on the Ubuntu 22.04 GPU VM. The setup
+script uses the system Python 3.10/3.11, separately from the DLVM conda Python:
 
 ```bash
-python3 --version
-nvidia-smi
-python3 -m venv .venv
+bash scripts/setup_baseline_vm.sh
 source .venv/bin/activate
-python -m pip install pip==24.0
-python -m pip install -r requirements.txt
-python -m pip install -e .
-python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
 ```
 
 The course requirements pin PyTorch 2.3.0, torchaudio 2.3.0, Lightning 1.8.6,
@@ -49,6 +44,15 @@ Use the [course Box download](https://ucla.box.com/s/3xc4nwpfjfpo6ydjs94t0v2kuq3
 for subject `89335547`, rather than downloading the full multi-subject dataset.
 Extract the files on the VM. `DATA_DIR` below means the directory containing
 the `.hdf5` session files directly.
+
+Alternatively, download all 18 files directly on the VM. The manifest records
+the file IDs and names visible in the course's publicly shared Box folder. The
+downloader verifies each response's byte count and HDF5 signature before
+completing the file; it does not require a Box account or token.
+
+```bash
+/usr/bin/python3 scripts/download_baseline_data.py --data-root data/89335547
+```
 
 Keep `config/user/single_user.yaml` unchanged: it specifies 16 training sessions,
 one validation session, and one test session.
