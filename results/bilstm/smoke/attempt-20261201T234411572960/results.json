@@ -1,0 +1,16 @@
+{
+  "val_metrics": [
+    {
+      "val/loss": 168.47109985351562,
+      "val/CER": 193.94398498535156,
+      "val/IER": 3.1037092208862305,
+      "val/DER": 94.17108154296875,
+      "val/SER": 96.669189453125
+    }
+  ],
+  "test_metrics": [],
+  "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/bilstm/smoke/attempt-20261201T234411572960/checkpoints/epoch=0-step=2.ckpt",
+  "mode": "smoke",
+  "seed": 1501,
+  "is_performance_result": false
+}
