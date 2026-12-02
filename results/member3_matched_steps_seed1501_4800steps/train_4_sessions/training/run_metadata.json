@@ -1,0 +1,53 @@
+{
+  "mode": "train",
+  "variant": "bilstm",
+  "started_at_utc": "2026-12-02T19:45:24.382243+00:00",
+  "seed": 1501,
+  "git_commit": "unavailable",
+  "git_dirty": true,
+  "upstream_commit": "376923bcb4892d8cddae0ca7cd3d472ae11d93aa",
+  "command": [
+    "/content/247a_emg_matched_steps/venv/bin/python",
+    "-m",
+    "emg2qwerty.train",
+    "user=single_user",
+    "transforms=log_spectrogram",
+    "model=lstm_ctc",
+    "decoder=ctc_greedy",
+    "seed=1501",
+    "batch_size=32",
+    "num_workers=2",
+    "trainer.accelerator=gpu",
+    "trainer.devices=1",
+    "trainer.max_epochs=40",
+    "dataset.root=\"/content/247a_emg_matched_steps/89335547\"",
+    "hydra.run.dir=\"/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training\"",
+    "+trainer.enable_progress_bar=False",
+    "dataset.train=[{user:89335547,session:\"2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f\"},{user:89335547,session:\"2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f\"},{user:89335547,session:\"2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f\"},{user:89335547,session:\"2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f\"}]",
+    "lr_scheduler=reference_epoch_updates",
+    "trainer.max_epochs=-1",
+    "+trainer.max_steps=4800",
+    "+trainer.val_check_interval=120",
+    "+trainer.check_val_every_n_epoch=null",
+    "+trainer.limit_test_batches=0"
+  ],
+  "data": {
+    "subject": "89335547",
+    "data_root": "/content/247a_emg_matched_steps/89335547",
+    "sessions": {
+      "train": 4,
+      "val": 1,
+      "test": 1
+    },
+    "hdf5_headers_checked": true,
+    "train_session_files": [
+      "2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+      "2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+      "2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+      "2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5"
+    ]
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "duration_seconds": 3935.306538492
+}

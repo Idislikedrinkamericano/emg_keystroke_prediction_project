@@ -1,0 +1,195 @@
+[2026-12-02 19:45:28,150][__main__][INFO] - 
+Config:
+user: single_user
+dataset:
+  train:
+  - user: 89335547
+    session: 2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  - user: 89335547
+    session: 2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  val:
+  - user: 89335547
+    session: 2021-06-04-1622862148-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  test:
+  - user: 89335547
+    session: 2021-06-02-1622682789-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f
+  root: /content/247a_emg_matched_steps/89335547
+to_tensor:
+  _target_: emg2qwerty.transforms.ToTensor
+  fields:
+  - emg_left
+  - emg_right
+band_rotation:
+  _target_: emg2qwerty.transforms.ForEach
+  transform:
+    _target_: emg2qwerty.transforms.RandomBandRotation
+    offsets:
+    - -1
+    - 0
+    - 1
+temporal_jitter:
+  _target_: emg2qwerty.transforms.TemporalAlignmentJitter
+  max_offset: 120
+logspec:
+  _target_: emg2qwerty.transforms.LogSpectrogram
+  n_fft: 64
+  hop_length: 16
+specaug:
+  _target_: emg2qwerty.transforms.SpecAugment
+  n_time_masks: 3
+  time_mask_param: 25
+  n_freq_masks: 2
+  freq_mask_param: 4
+transforms:
+  train:
+  - ${to_tensor}
+  - ${band_rotation}
+  - ${temporal_jitter}
+  - ${logspec}
+  - ${specaug}
+  val:
+  - ${to_tensor}
+  - ${logspec}
+  test: ${transforms.val}
+module:
+  _target_: emg2qwerty.lightning.LSTMCTCModule
+  in_features: 528
+  mlp_features:
+  - 384
+  hidden_size: 256
+  num_layers: 2
+  bidirectional: true
+datamodule:
+  _target_: emg2qwerty.lightning.WindowedEMGDataModule
+  window_length: 8000
+  padding:
+  - 1800
+  - 200
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+lr_scheduler:
+  scheduler:
+    _target_: emg2qwerty.matched_schedule.ReferenceEpochLR
+    updates_per_reference_epoch: 120
+    reference_epochs: 40
+    warmup_epochs: 10
+    warmup_start_lr: 1.0e-08
+    eta_min: 1.0e-06
+  interval: step
+decoder:
+  _target_: emg2qwerty.decoder.CTCGreedyDecoder
+seed: 1501
+batch_size: 32
+num_workers: 2
+train: true
+checkpoint: null
+monitor_metric: val/CER
+monitor_mode: min
+trainer:
+  accelerator: gpu
+  devices: 1
+  num_nodes: 1
+  max_epochs: -1
+  default_root_dir: ${hydra:runtime.output_dir}
+  enable_progress_bar: false
+  max_steps: 4800
+  val_check_interval: 120
+  check_val_every_n_epoch: null
+  limit_test_batches: 0
+callbacks:
+- _target_: pytorch_lightning.callbacks.LearningRateMonitor
+- _target_: pytorch_lightning.callbacks.ModelCheckpoint
+  dirpath: ${hydra:runtime.output_dir}/checkpoints
+  monitor: ${monitor_metric}
+  mode: ${monitor_mode}
+  save_last: true
+  verbose: true
+
+Global seed set to 1501
+[2026-12-02 19:45:28,159][__main__][INFO] - Instantiating LightningModule {'_target_': 'emg2qwerty.lightning.LSTMCTCModule', 'in_features': 528, 'mlp_features': [384], 'hidden_size': 256, 'num_layers': 2, 'bidirectional': True}
+[2026-12-02 19:45:28,247][__main__][INFO] - Trainable parameters: 4135331
+[2026-12-02 19:45:28,248][__main__][INFO] - Instantiating LightningDataModule {'_target_': 'emg2qwerty.lightning.WindowedEMGDataModule', 'window_length': 8000, 'padding': [1800, 200]}
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Missing logger folder: /content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/lightning_logs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+
+  | Name     | Type       | Params
+----------------------------------------
+0 | model    | Sequential | 4.1 M 
+1 | ctc_loss | CTCLoss    | 0     
+2 | metrics  | ModuleDict | 0     
+----------------------------------------
+4.1 M     Trainable params
+0         Non-trainable params
+4.1 M     Total params
+16.541    Total estimated model params size (MB)
+/content/247a_emg_matched_steps/venv/lib/python3.11/site-packages/pytorch_lightning/trainer/trainer.py:1595: PossibleUserWarning: The number of training batches (32) is smaller than the logging interval Trainer(log_every_n_steps=50). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+  rank_zero_warn(
+Epoch 3, global step 120: 'val/CER' reached 100.08862 (best 100.08862), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=3-step=120.ckpt' as top 1
+Epoch 7, global step 240: 'val/CER' reached 100.00000 (best 100.00000), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=7-step=240.ckpt' as top 1
+Epoch 11, global step 360: 'val/CER' was not in top 1
+Epoch 14, global step 480: 'val/CER' was not in top 1
+Epoch 18, global step 600: 'val/CER' was not in top 1
+Epoch 22, global step 720: 'val/CER' was not in top 1
+Epoch 26, global step 840: 'val/CER' was not in top 1
+Epoch 29, global step 960: 'val/CER' was not in top 1
+Epoch 33, global step 1080: 'val/CER' was not in top 1
+Epoch 37, global step 1200: 'val/CER' was not in top 1
+Epoch 41, global step 1320: 'val/CER' was not in top 1
+Epoch 44, global step 1440: 'val/CER' was not in top 1
+Epoch 48, global step 1560: 'val/CER' was not in top 1
+Epoch 52, global step 1680: 'val/CER' was not in top 1
+Epoch 56, global step 1800: 'val/CER' was not in top 1
+Epoch 59, global step 1920: 'val/CER' was not in top 1
+Epoch 63, global step 2040: 'val/CER' reached 99.33540 (best 99.33540), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=63-step=2040.ckpt' as top 1
+Epoch 67, global step 2160: 'val/CER' reached 93.79707 (best 93.79707), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=67-step=2160.ckpt' as top 1
+Epoch 71, global step 2280: 'val/CER' reached 90.71777 (best 90.71777), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=71-step=2280.ckpt' as top 1
+Epoch 74, global step 2400: 'val/CER' reached 85.26805 (best 85.26805), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=74-step=2400.ckpt' as top 1
+Epoch 78, global step 2520: 'val/CER' reached 78.35622 (best 78.35622), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=78-step=2520.ckpt' as top 1
+Epoch 82, global step 2640: 'val/CER' reached 64.24458 (best 64.24458), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=82-step=2640.ckpt' as top 1
+Epoch 86, global step 2760: 'val/CER' reached 51.83872 (best 51.83872), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=86-step=2760.ckpt' as top 1
+Epoch 89, global step 2880: 'val/CER' reached 45.34781 (best 45.34781), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=89-step=2880.ckpt' as top 1
+Epoch 93, global step 3000: 'val/CER' reached 42.33496 (best 42.33496), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=93-step=3000.ckpt' as top 1
+Epoch 97, global step 3120: 'val/CER' was not in top 1
+Epoch 101, global step 3240: 'val/CER' reached 38.92335 (best 38.92335), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=101-step=3240.ckpt' as top 1
+Epoch 104, global step 3360: 'val/CER' reached 36.68587 (best 36.68587), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=104-step=3360.ckpt' as top 1
+Epoch 108, global step 3480: 'val/CER' reached 36.55295 (best 36.55295), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=108-step=3480.ckpt' as top 1
+Epoch 112, global step 3600: 'val/CER' reached 36.37572 (best 36.37572), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=112-step=3600.ckpt' as top 1
+Epoch 116, global step 3720: 'val/CER' reached 35.37882 (best 35.37882), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=116-step=3720.ckpt' as top 1
+Epoch 119, global step 3840: 'val/CER' reached 34.35977 (best 34.35977), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=119-step=3840.ckpt' as top 1
+Epoch 123, global step 3960: 'val/CER' reached 33.22995 (best 33.22995), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=123-step=3960.ckpt' as top 1
+Epoch 127, global step 4080: 'val/CER' reached 32.85334 (best 32.85334), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=127-step=4080.ckpt' as top 1
+Epoch 131, global step 4200: 'val/CER' reached 32.21090 (best 32.21090), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=131-step=4200.ckpt' as top 1
+Epoch 134, global step 4320: 'val/CER' reached 32.16659 (best 32.16659), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=134-step=4320.ckpt' as top 1
+Epoch 138, global step 4440: 'val/CER' was not in top 1
+Epoch 142, global step 4560: 'val/CER' reached 31.47984 (best 31.47984), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=142-step=4560.ckpt' as top 1
+Epoch 146, global step 4680: 'val/CER' reached 31.34692 (best 31.34692), saving model to '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=146-step=4680.ckpt' as top 1
+Epoch 149, global step 4800: 'val/CER' was not in top 1
+`Trainer.fit` stopped: `max_steps=4800` reached.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Runningstage.validating metric      DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+         val/CER            31.346920013427734
+         val/DER            3.1236155033111572
+         val/IER             9.76960563659668
+         val/SER            18.453699111938477
+        val/loss            1.0394062995910645
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+{'val_metrics': [{'val/loss': 1.0394062995910645,
+                  'val/CER': 31.346920013427734,
+                  'val/IER': 9.76960563659668,
+                  'val/DER': 3.1236155033111572,
+                  'val/SER': 18.453699111938477}],
+ 'test_metrics': [],
+ 'best_checkpoint': '/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_4_sessions/training/checkpoints/epoch=146-step=4680.ckpt',
+ 'optimizer_steps': 4800}

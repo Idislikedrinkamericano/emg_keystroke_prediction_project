@@ -1,0 +1,17 @@
+{
+  "val_metrics": [
+    {
+      "val/loss": 168.47503662109375,
+      "val/CER": 196.4420928955078,
+      "val/IER": 3.1794095039367676,
+      "val/DER": 96.59349060058594,
+      "val/SER": 96.669189453125
+    }
+  ],
+  "test_metrics": [],
+  "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_matched_steps/627bdc10a973_seed1501_4800steps_bs32/train_8_sessions/smoke/attempt-20261202T183812996588/checkpoints/epoch=0-step=2.ckpt",
+  "optimizer_steps": 2,
+  "mode": "smoke",
+  "seed": 1501,
+  "is_performance_result": false
+}

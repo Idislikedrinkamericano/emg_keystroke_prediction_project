@@ -1,0 +1,13 @@
+{
+  "train_sessions": 16,
+  "optimizer_steps": 4800,
+  "source_url": "https://drive.google.com/file/d/1-RXbeUzomgzI7pJ1bjOLiSBmxHKfCwjH/view",
+  "variant": "bilstm",
+  "parameters": 4135331,
+  "validation_cer_percent": 29.530349731445312,
+  "test_cer_percent": 28.571428298950195,
+  "test_insertion_percent": 7.413010597229004,
+  "test_deletion_percent": 2.550248622894287,
+  "test_substitution_percent": 18.608169555664062,
+  "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/bilstm/training/checkpoints/epoch=39-step=4800.ckpt"
+}

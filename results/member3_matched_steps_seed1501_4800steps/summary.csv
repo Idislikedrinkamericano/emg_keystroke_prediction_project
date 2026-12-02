@@ -1,0 +1,4 @@
+train_sessions,optimizer_steps,fixed_40_epoch_validation_cer_percent,fixed_40_epoch_test_cer_percent,test_cer_change_vs_40_epochs_pp,session_fraction_percent,train_emg_minutes,emg_duration_fraction_percent,validation_cer_percent,test_cer_percent,test_cer_delta_vs_full_pp,provenance
+4,4800,100.0,100.0,-68.85671043395996,25.0,68.12994166666667,26.598370475900616,31.346920013427734,31.14328956604004,2.5718612670898438,train_4_sessions/evaluation/attempt-20261202T205100204440/results.json
+8,4800,99.1138687133789,99.1787338256836,-69.24573135375977,50.0,129.808425,50.678049835061394,29.929109573364258,29.933002471923828,1.3615741729736328,train_8_sessions/evaluation/attempt-20261202T194452382000/results.json
+16,4800,29.530349731445312,28.571428298950195,0.0,100.0,256.14329166666664,100.0,29.530349731445312,28.571428298950195,0.0,https://drive.google.com/file/d/1-RXbeUzomgzI7pJ1bjOLiSBmxHKfCwjH/view
