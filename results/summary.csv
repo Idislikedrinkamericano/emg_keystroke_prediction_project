@@ -1,0 +1,4 @@
+variant,parameters,validation_cer_percent,test_cer_percent,test_insertion_percent,test_deletion_percent,test_substitution_percent,best_checkpoint
+bilstm,4135331,29.530349731445312,28.571428298950195,7.413010597229004,2.550248622894287,18.608169555664062,/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/bilstm/training/checkpoints/epoch=39-step=4800.ckpt
+unidirectional,2008739,100.0,100.0,100.0,0.0,0.0,/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/unidirectional/training/checkpoints/epoch=1-step=240.ckpt
+no_augmentation,4135331,23.39388656616211,25.675384521484375,6.851091384887695,2.2476766109466553,16.576616287231445,/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/no_augmentation/training/checkpoints/epoch=38-step=4680.ckpt
