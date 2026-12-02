@@ -1,0 +1,16 @@
+{
+  "val_metrics": [
+    {
+      "val/loss": 0.797303318977356,
+      "val/CER": 23.39388656616211,
+      "val/IER": 6.269383907318115,
+      "val/DER": 2.281790018081665,
+      "val/SER": 14.842711448669434
+    }
+  ],
+  "test_metrics": [],
+  "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/no_augmentation/training/checkpoints/epoch=38-step=4680.ckpt",
+  "mode": "train",
+  "seed": 1501,
+  "is_performance_result": true
+}

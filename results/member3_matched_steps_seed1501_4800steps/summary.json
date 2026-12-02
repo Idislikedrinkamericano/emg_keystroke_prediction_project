@@ -1,0 +1,44 @@
+[
+  {
+    "train_sessions": 4,
+    "optimizer_steps": 4800,
+    "fixed_40_epoch_validation_cer_percent": 100.0,
+    "fixed_40_epoch_test_cer_percent": 100.0,
+    "test_cer_change_vs_40_epochs_pp": -68.85671043395996,
+    "session_fraction_percent": 25.0,
+    "train_emg_minutes": 68.12994166666667,
+    "emg_duration_fraction_percent": 26.598370475900616,
+    "validation_cer_percent": 31.346920013427734,
+    "test_cer_percent": 31.14328956604004,
+    "test_cer_delta_vs_full_pp": 2.5718612670898438,
+    "provenance": "train_4_sessions/evaluation/attempt-20261202T205100204440/results.json"
+  },
+  {
+    "train_sessions": 8,
+    "optimizer_steps": 4800,
+    "fixed_40_epoch_validation_cer_percent": 99.1138687133789,
+    "fixed_40_epoch_test_cer_percent": 99.1787338256836,
+    "test_cer_change_vs_40_epochs_pp": -69.24573135375977,
+    "session_fraction_percent": 50.0,
+    "train_emg_minutes": 129.808425,
+    "emg_duration_fraction_percent": 50.678049835061394,
+    "validation_cer_percent": 29.929109573364258,
+    "test_cer_percent": 29.933002471923828,
+    "test_cer_delta_vs_full_pp": 1.3615741729736328,
+    "provenance": "train_8_sessions/evaluation/attempt-20261202T194452382000/results.json"
+  },
+  {
+    "train_sessions": 16,
+    "optimizer_steps": 4800,
+    "fixed_40_epoch_validation_cer_percent": 29.530349731445312,
+    "fixed_40_epoch_test_cer_percent": 28.571428298950195,
+    "test_cer_change_vs_40_epochs_pp": 0.0,
+    "session_fraction_percent": 100.0,
+    "train_emg_minutes": 256.14329166666664,
+    "emg_duration_fraction_percent": 100.0,
+    "validation_cer_percent": 29.530349731445312,
+    "test_cer_percent": 28.571428298950195,
+    "test_cer_delta_vs_full_pp": 0.0,
+    "provenance": "https://drive.google.com/file/d/1-RXbeUzomgzI7pJ1bjOLiSBmxHKfCwjH/view"
+  }
+]

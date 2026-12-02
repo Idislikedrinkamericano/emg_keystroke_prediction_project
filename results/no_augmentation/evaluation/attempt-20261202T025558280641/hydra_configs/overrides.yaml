@@ -1,0 +1,16 @@
+- user=single_user
+- transforms=log_spectrogram
+- model=lstm_ctc
+- decoder=ctc_greedy
+- seed=1501
+- batch_size=32
+- num_workers=2
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- dataset.root="/content/247a_emg_member2/89335547"
+- +trainer.enable_progress_bar=False
+- transforms.train=${transforms.val}
+- +datamodule.train_window_jitter=false
+- train=False
+- checkpoint="/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/no_augmentation/training/checkpoints/epoch=38-step=4680.ckpt"

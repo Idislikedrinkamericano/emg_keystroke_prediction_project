@@ -1,4 +1,4 @@
-"""Run the unchanged course TDS baseline and save reproducibility records."""
+"""Run an EMG sequence model and save reproducibility records."""
 
 from __future__ import annotations
 
@@ -24,6 +24,13 @@ def main() -> int:
     parser.add_argument("mode", choices=("smoke", "train", "evaluate"))
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--run-dir", required=True, type=Path)
+    parser.add_argument(
+        "--variant", choices=("tds", "bilstm", "unidirectional", "no_augmentation"),
+        default="tds",
+    )
+    parser.add_argument("--train-sessions-file", type=Path)
+    parser.add_argument("--match-full-data-steps", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -39,16 +46,57 @@ def main() -> int:
     if args.epochs < 1 or args.batch_size < 1 or args.num_workers < 1:
         parser.error("epochs, batch-size, and num-workers must be positive")
 
+    if args.resume and args.mode != "train":
+        parser.error("--resume is only supported for training")
+
+    split = course_sessions()
+    selected = split["train"]
+    if args.train_sessions_file is not None:
+        try:
+            selected = json.loads(args.train_sessions_file.read_text(encoding="utf-8"))
+            if (
+                not isinstance(selected, list)
+                or not selected
+                or any(not isinstance(name, str) or name not in split["train"] for name in selected)
+                or len(set(selected)) != len(selected)
+            ):
+                raise ValueError("Expected unique file names from the course train split.")
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+
     run_dir = args.run_dir.expanduser().resolve()
     command = [
         sys.executable, "-m", "emg2qwerty.train",
-        "user=single_user", "model=tds_conv_ctc", "transforms=log_spectrogram",
+        "user=single_user", "transforms=log_spectrogram",
+        "model=tds_conv_ctc" if args.variant == "tds" else "model=lstm_ctc",
         "decoder=ctc_greedy", f"seed={args.seed}", f"batch_size={args.batch_size}",
         f"num_workers={args.num_workers}", f"trainer.accelerator={args.accelerator}",
         "trainer.devices=1", f"trainer.max_epochs={1 if args.mode == 'smoke' else args.epochs}",
         hydra_path("dataset.root", args.data_root), hydra_path("hydra.run.dir", run_dir),
         "+trainer.enable_progress_bar=False",
     ]
+    if args.train_sessions_file is not None:
+        train_rows = ",".join(
+            "{user:89335547,session:" + json.dumps(Path(name).stem) + "}"
+            for name in selected
+        )
+        command.append("dataset.train=[" + train_rows + "]")
+
+    if args.variant == "unidirectional":
+        command.append("module.bidirectional=false")
+    if args.variant == "no_augmentation":
+        command.extend(["transforms.train=${transforms.val}", "+datamodule.train_window_jitter=false"])
+    if args.match_full_data_steps:
+        # The full-data BiLSTM performed 120 updates per epoch for 40 epochs.
+        command.append("lr_scheduler=reference_epoch_updates")
+        if args.mode == "train":
+            command.extend([
+                "trainer.max_epochs=-1",
+                "+trainer.max_steps=4800",
+                "+trainer.val_check_interval=120",
+                "+trainer.check_val_every_n_epoch=null",
+            ])
+
     if args.mode == "smoke":
         command.extend(["+trainer.limit_train_batches=2", "+trainer.limit_val_batches=2",
                         "+trainer.num_sanity_val_steps=0"])
@@ -61,15 +109,21 @@ def main() -> int:
 
     if args.dry_run:
         print(json.dumps({"mode": args.mode, "command": command,
-                          "split_counts": {k: len(v) for k, v in course_sessions().items()}}, indent=2))
+                          "split_counts": {**{k: len(v) for k, v in split.items()}, "train": len(selected)}}, indent=2))
         return 0
 
     try:
         data_report = check_data(args.data_root, verify_hdf5=True)
+        data_report["sessions"]["train"] = len(selected)
+        data_report["train_session_files"] = selected
         if args.checkpoint is not None and not args.checkpoint.expanduser().is_file():
             raise FileNotFoundError(args.checkpoint)
         # Separate output directories prevent a smoke run from becoming a full-run result.
-        run_dir.mkdir(parents=True, exist_ok=False)
+        if args.resume:
+            prior_metadata = json.loads((run_dir / "run_metadata.json").read_text(encoding="utf-8"))
+            if prior_metadata["command"][1:] != command[1:]:
+                raise ValueError("Cannot resume with a different experiment command")
+        run_dir.mkdir(parents=True, exist_ok=args.resume)
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))
 
@@ -80,6 +134,7 @@ def main() -> int:
 
     metadata = {
         "mode": args.mode,
+        "variant": args.variant,
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "seed": args.seed,
         "git_commit": git_output("rev-parse", "HEAD"),
@@ -95,7 +150,7 @@ def main() -> int:
         subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=environment, check=True)
     started = time.monotonic()
     tail = deque(maxlen=200)
-    with (run_dir / "console.log").open("w", encoding="utf-8") as log:
+    with (run_dir / "console.log").open("a" if args.resume else "w", encoding="utf-8") as log:
         process = subprocess.Popen(command, cwd=REPO_ROOT, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, text=True,
                                    encoding="utf-8", errors="replace", bufsize=1)

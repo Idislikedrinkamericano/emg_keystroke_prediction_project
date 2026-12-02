@@ -1,0 +1,20 @@
+in_features: 528
+mlp_features:
+- 384
+hidden_size: 256
+num_layers: 2
+bidirectional: true
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+lr_scheduler:
+  scheduler:
+    _target_: emg2qwerty.matched_schedule.ReferenceEpochLR
+    updates_per_reference_epoch: 120
+    reference_epochs: 40
+    warmup_epochs: 10
+    warmup_start_lr: 1.0e-08
+    eta_min: 1.0e-06
+  interval: step
+decoder:
+  _target_: emg2qwerty.decoder.CTCGreedyDecoder

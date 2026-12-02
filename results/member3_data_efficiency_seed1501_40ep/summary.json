@@ -1,0 +1,32 @@
+[
+  {
+    "train_sessions": 4,
+    "session_fraction_percent": 25.0,
+    "train_emg_minutes": 68.12994166666667,
+    "emg_duration_fraction_percent": 26.598370475900616,
+    "validation_cer_percent": 100.0,
+    "test_cer_percent": 100.0,
+    "test_cer_delta_vs_full_pp": 71.4285717010498,
+    "provenance": "train_4_sessions/evaluation/attempt-20261202T051631080468/results.json"
+  },
+  {
+    "train_sessions": 8,
+    "session_fraction_percent": 50.0,
+    "train_emg_minutes": 129.808425,
+    "emg_duration_fraction_percent": 50.678049835061394,
+    "validation_cer_percent": 99.1138687133789,
+    "test_cer_percent": 99.1787338256836,
+    "test_cer_delta_vs_full_pp": 70.6073055267334,
+    "provenance": "train_8_sessions/evaluation/attempt-20261202T055307158199/results.json"
+  },
+  {
+    "train_sessions": 16,
+    "session_fraction_percent": 100.0,
+    "train_emg_minutes": 256.14329166666664,
+    "emg_duration_fraction_percent": 100.0,
+    "validation_cer_percent": 29.530349731445312,
+    "test_cer_percent": 28.571428298950195,
+    "test_cer_delta_vs_full_pp": 0.0,
+    "provenance": "https://drive.google.com/file/d/1-RXbeUzomgzI7pJ1bjOLiSBmxHKfCwjH/view"
+  }
+]

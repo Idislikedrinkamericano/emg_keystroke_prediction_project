@@ -4,7 +4,7 @@
 # This source code is licensed under the license found in the
 # LICENSE file in the root directory of this source tree.
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -42,6 +42,7 @@ class WindowedEMGDataModule(pl.LightningDataModule):
         train_transform: Transform[np.ndarray, torch.Tensor],
         val_transform: Transform[np.ndarray, torch.Tensor],
         test_transform: Transform[np.ndarray, torch.Tensor],
+        train_window_jitter: bool = True,
     ) -> None:
         super().__init__()
 
@@ -55,6 +56,7 @@ class WindowedEMGDataModule(pl.LightningDataModule):
         self.val_sessions = val_sessions
         self.test_sessions = test_sessions
 
+        self.train_window_jitter = train_window_jitter
         self.train_transform = train_transform
         self.val_transform = val_transform
         self.test_transform = test_transform
@@ -67,7 +69,7 @@ class WindowedEMGDataModule(pl.LightningDataModule):
                     transform=self.train_transform,
                     window_length=self.window_length,
                     padding=self.padding,
-                    jitter=True,
+                    jitter=self.train_window_jitter,
                 )
                 for hdf5_path in self.train_sessions
             ]
@@ -137,7 +139,7 @@ class WindowedEMGDataModule(pl.LightningDataModule):
         )
 
 
-class TDSConvCTCModule(pl.LightningModule):
+class SequenceCTCModule(pl.LightningModule):
     NUM_BANDS: ClassVar[int] = 2
     ELECTRODE_CHANNELS: ClassVar[int] = 16
 
@@ -145,16 +147,13 @@ class TDSConvCTCModule(pl.LightningModule):
         self,
         in_features: int,
         mlp_features: Sequence[int],
-        block_channels: Sequence[int],
-        kernel_width: int,
+        make_encoder: Callable[[], nn.Module],
+        encoder_features: int,
         optimizer: DictConfig,
         lr_scheduler: DictConfig,
         decoder: DictConfig,
     ) -> None:
         super().__init__()
-        self.save_hyperparameters()
-
-        num_features = self.NUM_BANDS * mlp_features[-1]
 
         # Model
         # inputs: (T, N, bands=2, electrode_channels=16, freq)
@@ -169,13 +168,9 @@ class TDSConvCTCModule(pl.LightningModule):
             ),
             # (T, N, num_features)
             nn.Flatten(start_dim=2),
-            TDSConvEncoder(
-                num_features=num_features,
-                block_channels=block_channels,
-                kernel_width=kernel_width,
-            ),
+            make_encoder(),
             # (T, N, num_classes)
-            nn.Linear(num_features, charset().num_classes),
+            nn.Linear(encoder_features, charset().num_classes),
             nn.LogSoftmax(dim=-1),
         )
 
@@ -197,6 +192,9 @@ class TDSConvCTCModule(pl.LightningModule):
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         return self.model(inputs)
 
+    def _forward_batch(self, inputs: torch.Tensor, input_lengths: torch.Tensor) -> torch.Tensor:
+        return self(inputs)
+
     def _step(
         self, phase: str, batch: dict[str, torch.Tensor], *args, **kwargs
     ) -> torch.Tensor:
@@ -206,7 +204,7 @@ class TDSConvCTCModule(pl.LightningModule):
         target_lengths = batch["target_lengths"]
         N = len(input_lengths)  # batch_size
 
-        emissions = self.forward(inputs)
+        emissions = self._forward_batch(inputs, input_lengths)
 
         # Shrink input lengths by an amount equivalent to the conv encoder's
         # temporal receptive field to compute output activation lengths for CTCLoss.
@@ -269,3 +267,72 @@ class TDSConvCTCModule(pl.LightningModule):
             optimizer_config=self.hparams.optimizer,
             lr_scheduler_config=self.hparams.lr_scheduler,
         )
+
+
+class TDSConvCTCModule(SequenceCTCModule):
+    def __init__(
+        self,
+        in_features: int,
+        mlp_features: Sequence[int],
+        block_channels: Sequence[int],
+        kernel_width: int,
+        optimizer: DictConfig,
+        lr_scheduler: DictConfig,
+        decoder: DictConfig,
+    ) -> None:
+        num_features = self.NUM_BANDS * mlp_features[-1]
+        super().__init__(
+            in_features, mlp_features,
+            lambda: TDSConvEncoder(num_features, block_channels, kernel_width),
+            num_features,
+            optimizer, lr_scheduler, decoder,
+        )
+        self.save_hyperparameters()
+
+
+class LSTMEncoder(nn.LSTM):
+    def forward(
+        self, inputs: torch.Tensor, input_lengths: torch.Tensor | None = None
+    ) -> torch.Tensor:
+        if input_lengths is None:
+            emissions, _ = super().forward(inputs)
+            return emissions
+
+        # Packing ensures the backward LSTM sees only valid frames.
+        packed = nn.utils.rnn.pack_padded_sequence(
+            inputs, input_lengths.cpu(), enforce_sorted=False
+        )
+        emissions, _ = super().forward(packed)
+        padded, _ = nn.utils.rnn.pad_packed_sequence(
+            emissions, total_length=inputs.size(0)
+        )
+        return padded
+
+
+class LSTMCTCModule(SequenceCTCModule):
+    def __init__(
+        self,
+        in_features: int,
+        mlp_features: Sequence[int],
+        hidden_size: int,
+        num_layers: int,
+        bidirectional: bool,
+        optimizer: DictConfig,
+        lr_scheduler: DictConfig,
+        decoder: DictConfig,
+    ) -> None:
+        num_features = self.NUM_BANDS * mlp_features[-1]
+        super().__init__(
+            in_features, mlp_features,
+            lambda: LSTMEncoder(num_features, hidden_size, num_layers, bidirectional=bidirectional),
+            hidden_size * (2 if bidirectional else 1),
+            optimizer, lr_scheduler, decoder,
+        )
+        self.save_hyperparameters()
+
+    def _forward_batch(self, inputs: torch.Tensor, input_lengths: torch.Tensor) -> torch.Tensor:
+        if inputs.size(1) == 1:
+            return self(inputs)
+        norm, frontend, flatten, encoder, classifier, log_softmax = self.model
+        features = flatten(frontend(norm(inputs)))
+        return log_softmax(classifier(encoder(features, input_lengths)))

@@ -1,0 +1,45 @@
+{
+  "mode": "smoke",
+  "variant": "unidirectional",
+  "started_at_utc": "2026-12-01T23:44:38.788939+00:00",
+  "seed": 1501,
+  "git_commit": "unavailable",
+  "git_dirty": true,
+  "upstream_commit": "376923bcb4892d8cddae0ca7cd3d472ae11d93aa",
+  "command": [
+    "/content/247a_emg_member2/venv/bin/python",
+    "-m",
+    "emg2qwerty.train",
+    "user=single_user",
+    "transforms=log_spectrogram",
+    "model=lstm_ctc",
+    "decoder=ctc_greedy",
+    "seed=1501",
+    "batch_size=32",
+    "num_workers=2",
+    "trainer.accelerator=gpu",
+    "trainer.devices=1",
+    "trainer.max_epochs=1",
+    "dataset.root=\"/content/247a_emg_member2/89335547\"",
+    "hydra.run.dir=\"/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/unidirectional/smoke/attempt-20261201T234438324131\"",
+    "+trainer.enable_progress_bar=False",
+    "module.bidirectional=false",
+    "+trainer.limit_train_batches=2",
+    "+trainer.limit_val_batches=2",
+    "+trainer.num_sanity_val_steps=0",
+    "+trainer.limit_test_batches=0"
+  ],
+  "data": {
+    "subject": "89335547",
+    "data_root": "/content/247a_emg_member2/89335547",
+    "sessions": {
+      "train": 16,
+      "val": 1,
+      "test": 1
+    },
+    "hdf5_headers_checked": true
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "duration_seconds": 19.24673264400002
+}

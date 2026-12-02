@@ -72,6 +72,8 @@ def main(config: DictConfig):
         )
 
     # Instantiate LightningDataModule
+    log.info("Trainable parameters: %d", sum(p.numel() for p in module.parameters() if p.requires_grad))
+
     log.info(f"Instantiating LightningDataModule {config.datamodule}")
     datamodule = instantiate(
         config.datamodule,
@@ -98,8 +100,9 @@ def main(config: DictConfig):
 
     if config.train:
         # Check if a past checkpoint exists to resume training from
-        checkpoint_dir = Path.cwd().joinpath("checkpoints")
-        resume_from_checkpoint = utils.get_last_checkpoint(checkpoint_dir)
+        checkpoint_dir = Path(trainer.checkpoint_callback.dirpath)
+        last_checkpoint = checkpoint_dir / "last.ckpt"
+        resume_from_checkpoint = last_checkpoint if last_checkpoint.is_file() else None
         if resume_from_checkpoint is not None:
             log.info(f"Resuming training from checkpoint {resume_from_checkpoint}")
 
@@ -121,6 +124,8 @@ def main(config: DictConfig):
         "test_metrics": test_metrics,
         "best_checkpoint": trainer.checkpoint_callback.best_model_path,
     }
+    if config.train:
+        results["optimizer_steps"] = trainer.global_step
     pprint.pprint(results, sort_dicts=False)
 
 

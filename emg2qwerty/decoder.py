@@ -12,13 +12,15 @@ import hashlib
 import math
 from collections.abc import Iterator
 from dataclasses import dataclass, field, InitVar
-from typing import Any, ClassVar
+from typing import Any, ClassVar, TYPE_CHECKING
 
-import kenlm
 import numpy as np
 
 from emg2qwerty.charset import CharacterSet, charset
 from emg2qwerty.data import LabelData
+
+if TYPE_CHECKING:
+    import kenlm
 
 
 def logsumexp(*xs: float) -> float:
@@ -271,6 +273,8 @@ class BeamState:
         # LM trie root with KenLM state corresponding to `<s>` and 0 score
         lm_node = None
         if lm is not None:
+            import kenlm
+
             lm_state = kenlm.State()
             lm.BeginSentenceWrite(lm_state)
             lm_node = TrieNode(value=(lm_state, 0.0))
@@ -422,6 +426,8 @@ class CTCBeamDecoder(Decoder):
         # Initialize language model if provided
         self.lm: kenlm.Model | None = None
         if self.lm_path is not None:
+            import kenlm
+
             self.lm = kenlm.Model(self.lm_path)
 
             # KenLM state corresponding to beginning-of-sentence token <s>, but
@@ -531,6 +537,8 @@ class CTCBeamDecoder(Decoder):
                 _charset=self._charset,
             )
 
+        import kenlm
+
         for state in self.beam:
             if state.lm_state == self.lm_state_bow:
                 continue
@@ -617,6 +625,7 @@ class CTCBeamDecoder(Decoder):
         corresponding to OOV tokens."""
         assert self.lm is not None
         assert not self.is_delete_label(label)
+        import kenlm
 
         key = self._charset.label_to_key(label)
         if key in self.lm:

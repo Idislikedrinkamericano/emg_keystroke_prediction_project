@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "bilstm",
+    "parameters": 4135331,
+    "validation_cer_percent": 29.530349731445312,
+    "test_cer_percent": 28.571428298950195,
+    "test_insertion_percent": 7.413010597229004,
+    "test_deletion_percent": 2.550248622894287,
+    "test_substitution_percent": 18.608169555664062,
+    "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/bilstm/training/checkpoints/epoch=39-step=4800.ckpt"
+  },
+  {
+    "variant": "unidirectional",
+    "parameters": 2008739,
+    "validation_cer_percent": 100.0,
+    "test_cer_percent": 100.0,
+    "test_insertion_percent": 100.0,
+    "test_deletion_percent": 0.0,
+    "test_substitution_percent": 0.0,
+    "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/unidirectional/training/checkpoints/epoch=1-step=240.ckpt"
+  },
+  {
+    "variant": "no_augmentation",
+    "parameters": 4135331,
+    "validation_cer_percent": 23.39388656616211,
+    "test_cer_percent": 25.675384521484375,
+    "test_insertion_percent": 6.851091384887695,
+    "test_deletion_percent": 2.2476766109466553,
+    "test_substitution_percent": 16.576616287231445,
+    "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member2_bilstm/327d86fffadd_seed1501_40ep_bs32/no_augmentation/training/checkpoints/epoch=38-step=4680.ckpt"
+  }
+]

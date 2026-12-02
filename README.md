@@ -4,6 +4,18 @@
 
 **Team Members:** Yanran Lu, Jing Li, Hongnan Huang, Xiaoding Shao
 
+## Completed experiments
+
+All reported runs use course subject `89335547`. The full-data TDS baseline, default BiLSTM, and BiLSTM without training augmentation achieved held-out test CERs of 24.85%, 28.57%, and 25.68%, respectively. For the BiLSTM comparison at 4,800 optimizer updates, the 4-, 8-, and 16-session conditions achieved 31.14%, 29.93%, and 28.57% test CER.
+
+| Material | Results | Reproduce |
+| --- | --- | --- |
+| Course TDS baseline | [Metrics and training curves](results/tds_89335547_seed1501_40ep/README.md) | [Setup and training guide](docs/baseline_reproduction.md) |
+| Full-data BiLSTM and ablations | [Metrics and run records](results/README.md) | [Colab notebook](247A_Member2_BiLSTM.ipynb) |
+| Data efficiency at 40 epochs | [Metrics and run records](results/member3_data_efficiency_seed1501_40ep/README.md) | [Colab notebook](247A_Member3_Data_Efficiency.ipynb) |
+| Data efficiency at 4,800 updates | [Metrics and run records](results/member3_matched_steps_seed1501_4800steps/README.md) | [Colab notebook](247A_Member3_Data_Efficiency_4800_Steps.ipynb) |
+| Report materials | [Methods, figures, error analysis, and source data](results/report_materials/README.md) | |
+
 ## Overview
 
 This is our final project for ECE C247A (Neural Networks & Deep Learning) at UCLA, taught by Professor Suhas Diggavi.

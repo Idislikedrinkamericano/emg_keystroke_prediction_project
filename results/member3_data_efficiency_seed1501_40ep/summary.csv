@@ -1,0 +1,4 @@
+train_sessions,session_fraction_percent,train_emg_minutes,emg_duration_fraction_percent,validation_cer_percent,test_cer_percent,test_cer_delta_vs_full_pp,provenance
+4,25.0,68.12994166666667,26.598370475900616,100.0,100.0,71.4285717010498,train_4_sessions/evaluation/attempt-20261202T051631080468/results.json
+8,50.0,129.808425,50.678049835061394,99.1138687133789,99.1787338256836,70.6073055267334,train_8_sessions/evaluation/attempt-20261202T055307158199/results.json
+16,100.0,256.14329166666664,100.0,29.530349731445312,28.571428298950195,0.0,https://drive.google.com/file/d/1-RXbeUzomgzI7pJ1bjOLiSBmxHKfCwjH/view
