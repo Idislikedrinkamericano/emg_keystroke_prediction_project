@@ -124,6 +124,8 @@ def main(config: DictConfig):
         "test_metrics": test_metrics,
         "best_checkpoint": trainer.checkpoint_callback.best_model_path,
     }
+    if config.train:
+        results["optimizer_steps"] = trainer.global_step
     pprint.pprint(results, sort_dicts=False)
 
 

@@ -28,6 +28,8 @@ def main() -> int:
         "--variant", choices=("tds", "bilstm", "unidirectional", "no_augmentation"),
         default="tds",
     )
+    parser.add_argument("--train-sessions-file", type=Path)
+    parser.add_argument("--match-full-data-steps", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--epochs", type=int, default=40)
@@ -47,6 +49,21 @@ def main() -> int:
     if args.resume and args.mode != "train":
         parser.error("--resume is only supported for training")
 
+    split = course_sessions()
+    selected = split["train"]
+    if args.train_sessions_file is not None:
+        try:
+            selected = json.loads(args.train_sessions_file.read_text(encoding="utf-8"))
+            if (
+                not isinstance(selected, list)
+                or not selected
+                or any(not isinstance(name, str) or name not in split["train"] for name in selected)
+                or len(set(selected)) != len(selected)
+            ):
+                raise ValueError("Expected unique file names from the course train split.")
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+
     run_dir = args.run_dir.expanduser().resolve()
     command = [
         sys.executable, "-m", "emg2qwerty.train",
@@ -58,10 +75,28 @@ def main() -> int:
         hydra_path("dataset.root", args.data_root), hydra_path("hydra.run.dir", run_dir),
         "+trainer.enable_progress_bar=False",
     ]
+    if args.train_sessions_file is not None:
+        train_rows = ",".join(
+            "{user:89335547,session:" + json.dumps(Path(name).stem) + "}"
+            for name in selected
+        )
+        command.append("dataset.train=[" + train_rows + "]")
+
     if args.variant == "unidirectional":
         command.append("module.bidirectional=false")
     if args.variant == "no_augmentation":
         command.extend(["transforms.train=${transforms.val}", "+datamodule.train_window_jitter=false"])
+    if args.match_full_data_steps:
+        # The full-data BiLSTM performed 120 updates per epoch for 40 epochs.
+        command.append("lr_scheduler=reference_epoch_updates")
+        if args.mode == "train":
+            command.extend([
+                "trainer.max_epochs=-1",
+                "+trainer.max_steps=4800",
+                "+trainer.val_check_interval=120",
+                "+trainer.check_val_every_n_epoch=null",
+            ])
+
     if args.mode == "smoke":
         command.extend(["+trainer.limit_train_batches=2", "+trainer.limit_val_batches=2",
                         "+trainer.num_sanity_val_steps=0"])
@@ -74,11 +109,13 @@ def main() -> int:
 
     if args.dry_run:
         print(json.dumps({"mode": args.mode, "command": command,
-                          "split_counts": {k: len(v) for k, v in course_sessions().items()}}, indent=2))
+                          "split_counts": {**{k: len(v) for k, v in split.items()}, "train": len(selected)}}, indent=2))
         return 0
 
     try:
         data_report = check_data(args.data_root, verify_hdf5=True)
+        data_report["sessions"]["train"] = len(selected)
+        data_report["train_session_files"] = selected
         if args.checkpoint is not None and not args.checkpoint.expanduser().is_file():
             raise FileNotFoundError(args.checkpoint)
         # Separate output directories prevent a smoke run from becoming a full-run result.

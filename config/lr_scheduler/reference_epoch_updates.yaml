@@ -1,0 +1,10 @@
+# @package _global_
+lr_scheduler:
+  scheduler:
+    _target_: emg2qwerty.matched_schedule.ReferenceEpochLR
+    updates_per_reference_epoch: 120
+    reference_epochs: 40
+    warmup_epochs: 10
+    warmup_start_lr: 1e-8
+    eta_min: 1e-6
+  interval: step
