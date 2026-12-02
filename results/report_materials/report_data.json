@@ -1,0 +1,1934 @@
+{
+  "subject": "89335547",
+  "training_seed": 1501,
+  "batch_size": 32,
+  "sample_rate_hz": 2000,
+  "electrode_channels": 32,
+  "selection_metric": "validation CER",
+  "decoder": "greedy CTC",
+  "edit_operation_convention": "Reference to prediction. Raw IER is deletion rate and raw DER is insertion rate because the implementation transforms prediction to reference. CER and substitution rates are unchanged.",
+  "subset_manifest": {
+    "subject": "89335547",
+    "selection_seed": 1501,
+    "sample_rate_hz": 2000,
+    "subsets": {
+      "4": {
+        "sessions": [
+          "2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5"
+        ],
+        "raw_emg_samples": 8175593,
+        "duration_minutes": 68.12994166666667
+      },
+      "8": {
+        "sessions": [
+          "2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-21-1626916256-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-22-1627004019-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-21-1626917264-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-05-1622889105-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5"
+        ],
+        "raw_emg_samples": 15577011,
+        "duration_minutes": 129.808425
+      },
+      "16": {
+        "sessions": [
+          "2021-06-03-1622765527-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-02-1622681518-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-04-1622863166-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-22-1627003020-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-21-1626916256-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-22-1627004019-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-05-1622885888-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-02-1622679967-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-03-1622764398-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-21-1626917264-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-05-1622889105-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-03-1622766673-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-04-1622861066-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-22-1627001995-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-06-05-1622884635-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5",
+          "2021-07-21-1626915176-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5"
+        ],
+        "raw_emg_samples": 30737195,
+        "duration_minutes": 256.14329166666664
+      }
+    },
+    "validation_sessions": [
+      "2021-06-04-1622862148-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5"
+    ],
+    "test_sessions": [
+      "2021-06-02-1622682789-keystrokes-dca-study@1-0efbe614-9ae6-4131-9192-4398359b4f5f.hdf5"
+    ]
+  },
+  "runs": [
+    {
+      "id": "tds",
+      "condition": "Course TDS-CTC",
+      "training_sessions": 16,
+      "training_emg_minutes": 256.14329166666664,
+      "training_budget": "40 epochs",
+      "optimizer_updates": 4800,
+      "gpu": "NVIDIA L4",
+      "seed": 1501,
+      "training_command_seconds": 1787.6774654590001,
+      "best_checkpoint": "epoch=35-step=4320.ckpt",
+      "validation": {
+        "cer_percent": 22.817899703979492,
+        "substitutions_percent": 14.244572639465332,
+        "insertions_percent": 2.1045634746551514,
+        "deletions_percent": 6.468763828277588,
+        "ctc_loss": 0.7421574592590332,
+        "predicted_to_reference_characters_ratio": 0.9563579964637756
+      },
+      "test": {
+        "cer_percent": 24.854116439819336,
+        "substitutions_percent": 16.46855354309082,
+        "insertions_percent": 2.507024049758911,
+        "deletions_percent": 5.878539085388184,
+        "ctc_loss": 0.7889782190322876,
+        "predicted_to_reference_characters_ratio": 0.9662848496437073
+      },
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/baseline/tds-reproduction/results/tds_89335547_seed1501_40ep/measured_metrics.json",
+      "validation_trace": [
+        {
+          "optimizer_updates": 120,
+          "cer_percent": 1358.1302490234375,
+          "ctc_loss": 101.53595733642578
+        },
+        {
+          "optimizer_updates": 240,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.354956865310669
+        },
+        {
+          "optimizer_updates": 360,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.220266342163086
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1004347801208496
+        },
+        {
+          "optimizer_updates": 600,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0533671379089355
+        },
+        {
+          "optimizer_updates": 720,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.965641498565674
+        },
+        {
+          "optimizer_updates": 840,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.92172908782959
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8486685752868652
+        },
+        {
+          "optimizer_updates": 1080,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8492586612701416
+        },
+        {
+          "optimizer_updates": 1200,
+          "cer_percent": 99.8227767944336,
+          "ctc_loss": 2.56427001953125
+        },
+        {
+          "optimizer_updates": 1320,
+          "cer_percent": 95.72441101074219,
+          "ctc_loss": 2.3738834857940674
+        },
+        {
+          "optimizer_updates": 1440,
+          "cer_percent": 88.43597412109375,
+          "ctc_loss": 2.1517505645751953
+        },
+        {
+          "optimizer_updates": 1560,
+          "cer_percent": 82.10013580322266,
+          "ctc_loss": 2.0276927947998047
+        },
+        {
+          "optimizer_updates": 1680,
+          "cer_percent": 79.99556732177734,
+          "ctc_loss": 1.8169422149658203
+        },
+        {
+          "optimizer_updates": 1800,
+          "cer_percent": 69.05184173583984,
+          "ctc_loss": 1.7453433275222778
+        },
+        {
+          "optimizer_updates": 1920,
+          "cer_percent": 67.63402557373047,
+          "ctc_loss": 1.6282026767730713
+        },
+        {
+          "optimizer_updates": 2040,
+          "cer_percent": 68.12139892578125,
+          "ctc_loss": 1.5839617252349854
+        },
+        {
+          "optimizer_updates": 2160,
+          "cer_percent": 63.513511657714844,
+          "ctc_loss": 1.4312219619750977
+        },
+        {
+          "optimizer_updates": 2280,
+          "cer_percent": 50.66460037231445,
+          "ctc_loss": 1.4626132249832153
+        },
+        {
+          "optimizer_updates": 2400,
+          "cer_percent": 37.084625244140625,
+          "ctc_loss": 1.1542243957519531
+        },
+        {
+          "optimizer_updates": 2520,
+          "cer_percent": 35.201595306396484,
+          "ctc_loss": 1.0685129165649414
+        },
+        {
+          "optimizer_updates": 2640,
+          "cer_percent": 34.73637390136719,
+          "ctc_loss": 1.030785083770752
+        },
+        {
+          "optimizer_updates": 2760,
+          "cer_percent": 32.454586029052734,
+          "ctc_loss": 1.0197657346725464
+        },
+        {
+          "optimizer_updates": 2880,
+          "cer_percent": 30.682321548461914,
+          "ctc_loss": 0.9503477811813354
+        },
+        {
+          "optimizer_updates": 3000,
+          "cer_percent": 29.508195877075195,
+          "ctc_loss": 0.9348233342170715
+        },
+        {
+          "optimizer_updates": 3120,
+          "cer_percent": 29.508195877075195,
+          "ctc_loss": 0.9376214146614075
+        },
+        {
+          "optimizer_updates": 3240,
+          "cer_percent": 27.40363311767578,
+          "ctc_loss": 0.8806002736091614
+        },
+        {
+          "optimizer_updates": 3360,
+          "cer_percent": 26.672574996948242,
+          "ctc_loss": 0.8803276419639587
+        },
+        {
+          "optimizer_updates": 3480,
+          "cer_percent": 25.94151496887207,
+          "ctc_loss": 0.8470224142074585
+        },
+        {
+          "optimizer_updates": 3600,
+          "cer_percent": 25.786441802978516,
+          "ctc_loss": 0.8307364583015442
+        },
+        {
+          "optimizer_updates": 3720,
+          "cer_percent": 24.811697006225586,
+          "ctc_loss": 0.813230574131012
+        },
+        {
+          "optimizer_updates": 3840,
+          "cer_percent": 24.634469985961914,
+          "ctc_loss": 0.7967979907989502
+        },
+        {
+          "optimizer_updates": 3960,
+          "cer_percent": 24.457244873046875,
+          "ctc_loss": 0.7832364439964294
+        },
+        {
+          "optimizer_updates": 4080,
+          "cer_percent": 23.74833869934082,
+          "ctc_loss": 0.7745575904846191
+        },
+        {
+          "optimizer_updates": 4200,
+          "cer_percent": 24.12494468688965,
+          "ctc_loss": 0.7573224902153015
+        },
+        {
+          "optimizer_updates": 4320,
+          "cer_percent": 22.817899703979492,
+          "ctc_loss": 0.7421574592590332
+        },
+        {
+          "optimizer_updates": 4440,
+          "cer_percent": 23.26096534729004,
+          "ctc_loss": 0.7467114329338074
+        },
+        {
+          "optimizer_updates": 4560,
+          "cer_percent": 23.01727867126465,
+          "ctc_loss": 0.7414222359657288
+        },
+        {
+          "optimizer_updates": 4680,
+          "cer_percent": 23.105892181396484,
+          "ctc_loss": 0.7407077550888062
+        },
+        {
+          "optimizer_updates": 4800,
+          "cer_percent": 23.061586380004883,
+          "ctc_loss": 0.7383451461791992
+        }
+      ],
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/baseline/tds-reproduction/results/tds_89335547_seed1501_40ep/training_scalars.csv"
+    },
+    {
+      "id": "bilstm_16",
+      "condition": "BiLSTM-CTC",
+      "training_sessions": 16,
+      "training_emg_minutes": 256.14329166666664,
+      "training_budget": "40 epochs",
+      "optimizer_updates": 4800,
+      "trainable_parameters": 4135331,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 4135.464526291999,
+      "best_checkpoint": "epoch=39-step=4800.ckpt",
+      "validation": {
+        "cer_percent": 29.530349731445312,
+        "substitutions_percent": 16.880815505981445,
+        "insertions_percent": 2.4590163230895996,
+        "deletions_percent": 10.190518379211426,
+        "ctc_loss": 0.9414030909538269,
+        "predicted_to_reference_characters_ratio": 0.9226849794387817
+      },
+      "test": {
+        "cer_percent": 28.571428298950195,
+        "substitutions_percent": 18.608169555664062,
+        "insertions_percent": 2.550248622894287,
+        "deletions_percent": 7.413010597229004,
+        "ctc_loss": 0.9142662882804871,
+        "predicted_to_reference_characters_ratio": 0.9513723802566528
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 120,
+          "cer_percent": 100.04430389404297,
+          "ctc_loss": 143.3703155517578
+        },
+        {
+          "optimizer_updates": 240,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.4577605724334717
+        },
+        {
+          "optimizer_updates": 360,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3158421516418457
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.334360361099243
+        },
+        {
+          "optimizer_updates": 600,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.23766827583313
+        },
+        {
+          "optimizer_updates": 720,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1902482509613037
+        },
+        {
+          "optimizer_updates": 840,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.226097345352173
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1314244270324707
+        },
+        {
+          "optimizer_updates": 1080,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.176941156387329
+        },
+        {
+          "optimizer_updates": 1200,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.036470890045166
+        },
+        {
+          "optimizer_updates": 1320,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0206151008605957
+        },
+        {
+          "optimizer_updates": 1440,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.027869939804077
+        },
+        {
+          "optimizer_updates": 1560,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8894269466400146
+        },
+        {
+          "optimizer_updates": 1680,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8451242446899414
+        },
+        {
+          "optimizer_updates": 1800,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.7572882175445557
+        },
+        {
+          "optimizer_updates": 1920,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.6496527194976807
+        },
+        {
+          "optimizer_updates": 2040,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.5471925735473633
+        },
+        {
+          "optimizer_updates": 2160,
+          "cer_percent": 97.47452545166016,
+          "ctc_loss": 2.372802495956421
+        },
+        {
+          "optimizer_updates": 2280,
+          "cer_percent": 94.94905090332031,
+          "ctc_loss": 2.248216152191162
+        },
+        {
+          "optimizer_updates": 2400,
+          "cer_percent": 91.11652374267578,
+          "ctc_loss": 2.073101758956909
+        },
+        {
+          "optimizer_updates": 2520,
+          "cer_percent": 85.179443359375,
+          "ctc_loss": 1.988850474357605
+        },
+        {
+          "optimizer_updates": 2640,
+          "cer_percent": 82.29951477050781,
+          "ctc_loss": 1.8661857843399048
+        },
+        {
+          "optimizer_updates": 2760,
+          "cer_percent": 74.16925048828125,
+          "ctc_loss": 1.7483906745910645
+        },
+        {
+          "optimizer_updates": 2880,
+          "cer_percent": 61.187416076660156,
+          "ctc_loss": 1.6005823612213135
+        },
+        {
+          "optimizer_updates": 3000,
+          "cer_percent": 49.26893997192383,
+          "ctc_loss": 1.4672926664352417
+        },
+        {
+          "optimizer_updates": 3120,
+          "cer_percent": 45.037662506103516,
+          "ctc_loss": 1.4026650190353394
+        },
+        {
+          "optimizer_updates": 3240,
+          "cer_percent": 40.075321197509766,
+          "ctc_loss": 1.2945688962936401
+        },
+        {
+          "optimizer_updates": 3360,
+          "cer_percent": 38.23659896850586,
+          "ctc_loss": 1.2149239778518677
+        },
+        {
+          "optimizer_updates": 3480,
+          "cer_percent": 37.394771575927734,
+          "ctc_loss": 1.1735337972640991
+        },
+        {
+          "optimizer_updates": 3600,
+          "cer_percent": 36.17634201049805,
+          "ctc_loss": 1.1255489587783813
+        },
+        {
+          "optimizer_updates": 3720,
+          "cer_percent": 33.495792388916016,
+          "ctc_loss": 1.0748201608657837
+        },
+        {
+          "optimizer_updates": 3840,
+          "cer_percent": 33.473636627197266,
+          "ctc_loss": 1.0367052555084229
+        },
+        {
+          "optimizer_updates": 3960,
+          "cer_percent": 32.01152038574219,
+          "ctc_loss": 1.0151453018188477
+        },
+        {
+          "optimizer_updates": 4080,
+          "cer_percent": 30.327869415283203,
+          "ctc_loss": 0.9903776049613953
+        },
+        {
+          "optimizer_updates": 4200,
+          "cer_percent": 30.593708038330078,
+          "ctc_loss": 0.9717206358909607
+        },
+        {
+          "optimizer_updates": 4320,
+          "cer_percent": 30.70447540283203,
+          "ctc_loss": 0.9566401243209839
+        },
+        {
+          "optimizer_updates": 4440,
+          "cer_percent": 29.66326904296875,
+          "ctc_loss": 0.9530930519104004
+        },
+        {
+          "optimizer_updates": 4560,
+          "cer_percent": 29.86264991760254,
+          "ctc_loss": 0.947700023651123
+        },
+        {
+          "optimizer_updates": 4680,
+          "cer_percent": 29.79619026184082,
+          "ctc_loss": 0.9477874040603638
+        },
+        {
+          "optimizer_updates": 4800,
+          "cer_percent": 29.530349731445312,
+          "ctc_loss": 0.9414030909538269
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/bilstm/evaluation/attempt-20261202T005416835711/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/bilstm/training/lightning_logs/version_0/events.out.tfevents.1796168728.a8eb85ecf8fa"
+    },
+    {
+      "id": "uni_16",
+      "condition": "Unidirectional LSTM-CTC",
+      "training_sessions": 16,
+      "training_emg_minutes": 256.14329166666664,
+      "training_budget": "40 epochs",
+      "optimizer_updates": 4800,
+      "trainable_parameters": 2008739,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 3873.8437911070005,
+      "best_checkpoint": "epoch=1-step=240.ckpt",
+      "validation": {
+        "cer_percent": 100.0,
+        "substitutions_percent": 0.0,
+        "insertions_percent": 0.0,
+        "deletions_percent": 100.0,
+        "ctc_loss": 3.8841755390167236,
+        "predicted_to_reference_characters_ratio": 0.0
+      },
+      "test": {
+        "cer_percent": 100.0,
+        "substitutions_percent": 0.0,
+        "insertions_percent": 0.0,
+        "deletions_percent": 100.0,
+        "ctc_loss": 3.681572198867798,
+        "predicted_to_reference_characters_ratio": 0.0
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 120,
+          "cer_percent": 454.0762023925781,
+          "ctc_loss": 143.93907165527344
+        },
+        {
+          "optimizer_updates": 240,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.8841755390167236
+        },
+        {
+          "optimizer_updates": 360,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.4330332279205322
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.358941078186035
+        },
+        {
+          "optimizer_updates": 600,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3440847396850586
+        },
+        {
+          "optimizer_updates": 720,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3384690284729004
+        },
+        {
+          "optimizer_updates": 840,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3281428813934326
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.299426317214966
+        },
+        {
+          "optimizer_updates": 1080,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.285308361053467
+        },
+        {
+          "optimizer_updates": 1200,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2780258655548096
+        },
+        {
+          "optimizer_updates": 1320,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.22164249420166
+        },
+        {
+          "optimizer_updates": 1440,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2041609287261963
+        },
+        {
+          "optimizer_updates": 1560,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.18538498878479
+        },
+        {
+          "optimizer_updates": 1680,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1805977821350098
+        },
+        {
+          "optimizer_updates": 1800,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.174985885620117
+        },
+        {
+          "optimizer_updates": 1920,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1553828716278076
+        },
+        {
+          "optimizer_updates": 2040,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1288740634918213
+        },
+        {
+          "optimizer_updates": 2160,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1010708808898926
+        },
+        {
+          "optimizer_updates": 2280,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.088160991668701
+        },
+        {
+          "optimizer_updates": 2400,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0755374431610107
+        },
+        {
+          "optimizer_updates": 2520,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.042982816696167
+        },
+        {
+          "optimizer_updates": 2640,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0216658115386963
+        },
+        {
+          "optimizer_updates": 2760,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.977440118789673
+        },
+        {
+          "optimizer_updates": 2880,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9809317588806152
+        },
+        {
+          "optimizer_updates": 3000,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9358134269714355
+        },
+        {
+          "optimizer_updates": 3120,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9024322032928467
+        },
+        {
+          "optimizer_updates": 3240,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9078357219696045
+        },
+        {
+          "optimizer_updates": 3360,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8872315883636475
+        },
+        {
+          "optimizer_updates": 3480,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8544366359710693
+        },
+        {
+          "optimizer_updates": 3600,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.81253719329834
+        },
+        {
+          "optimizer_updates": 3720,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8024349212646484
+        },
+        {
+          "optimizer_updates": 3840,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.7685210704803467
+        },
+        {
+          "optimizer_updates": 3960,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.7504701614379883
+        },
+        {
+          "optimizer_updates": 4080,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.7310519218444824
+        },
+        {
+          "optimizer_updates": 4200,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.714442014694214
+        },
+        {
+          "optimizer_updates": 4320,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.709470272064209
+        },
+        {
+          "optimizer_updates": 4440,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.698669672012329
+        },
+        {
+          "optimizer_updates": 4560,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.6962649822235107
+        },
+        {
+          "optimizer_updates": 4680,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.692718505859375
+        },
+        {
+          "optimizer_updates": 4800,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.6889967918395996
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/unidirectional/evaluation/attempt-20261202T015925202333/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/unidirectional/training/lightning_logs/version_0/events.out.tfevents.1796172897.a8eb85ecf8fa"
+    },
+    {
+      "id": "no_aug_16",
+      "condition": "BiLSTM-CTC without augmentation",
+      "training_sessions": 16,
+      "training_emg_minutes": 256.14329166666664,
+      "training_budget": "40 epochs",
+      "optimizer_updates": 4800,
+      "trainable_parameters": 4135331,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 3363.296589197,
+      "best_checkpoint": "epoch=38-step=4680.ckpt",
+      "validation": {
+        "cer_percent": 23.39388656616211,
+        "substitutions_percent": 14.842711448669434,
+        "insertions_percent": 2.281790018081665,
+        "deletions_percent": 6.269383907318115,
+        "ctc_loss": 0.797303318977356,
+        "predicted_to_reference_characters_ratio": 0.9601240611076355
+      },
+      "test": {
+        "cer_percent": 25.675384521484375,
+        "substitutions_percent": 16.576616287231445,
+        "insertions_percent": 2.2476766109466553,
+        "deletions_percent": 6.851091384887695,
+        "ctc_loss": 0.8092283606529236,
+        "predicted_to_reference_characters_ratio": 0.9539658522605896
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 120,
+          "cer_percent": 100.02215576171875,
+          "ctc_loss": 143.37550354003906
+        },
+        {
+          "optimizer_updates": 240,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.479529619216919
+        },
+        {
+          "optimizer_updates": 360,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3310649394989014
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3202297687530518
+        },
+        {
+          "optimizer_updates": 600,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.19551944732666
+        },
+        {
+          "optimizer_updates": 720,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1554200649261475
+        },
+        {
+          "optimizer_updates": 840,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.137524127960205
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.077849864959717
+        },
+        {
+          "optimizer_updates": 1080,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0611355304718018
+        },
+        {
+          "optimizer_updates": 1200,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9872946739196777
+        },
+        {
+          "optimizer_updates": 1320,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0132460594177246
+        },
+        {
+          "optimizer_updates": 1440,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.891282558441162
+        },
+        {
+          "optimizer_updates": 1560,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.87825608253479
+        },
+        {
+          "optimizer_updates": 1680,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.7228260040283203
+        },
+        {
+          "optimizer_updates": 1800,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.5298526287078857
+        },
+        {
+          "optimizer_updates": 1920,
+          "cer_percent": 99.95569610595703,
+          "ctc_loss": 2.3224728107452393
+        },
+        {
+          "optimizer_updates": 2040,
+          "cer_percent": 96.4997787475586,
+          "ctc_loss": 2.1172919273376465
+        },
+        {
+          "optimizer_updates": 2160,
+          "cer_percent": 93.08817291259766,
+          "ctc_loss": 1.9937134981155396
+        },
+        {
+          "optimizer_updates": 2280,
+          "cer_percent": 87.97075653076172,
+          "ctc_loss": 1.8248274326324463
+        },
+        {
+          "optimizer_updates": 2400,
+          "cer_percent": 69.62782287597656,
+          "ctc_loss": 1.616851568222046
+        },
+        {
+          "optimizer_updates": 2520,
+          "cer_percent": 50.31014633178711,
+          "ctc_loss": 1.4117369651794434
+        },
+        {
+          "optimizer_updates": 2640,
+          "cer_percent": 45.50288009643555,
+          "ctc_loss": 1.3050905466079712
+        },
+        {
+          "optimizer_updates": 2760,
+          "cer_percent": 35.00221633911133,
+          "ctc_loss": 1.2081029415130615
+        },
+        {
+          "optimizer_updates": 2880,
+          "cer_percent": 35.02436828613281,
+          "ctc_loss": 1.1297811269760132
+        },
+        {
+          "optimizer_updates": 3000,
+          "cer_percent": 33.76163101196289,
+          "ctc_loss": 1.1067430973052979
+        },
+        {
+          "optimizer_updates": 3120,
+          "cer_percent": 32.919803619384766,
+          "ctc_loss": 1.0041006803512573
+        },
+        {
+          "optimizer_updates": 3240,
+          "cer_percent": 30.46078872680664,
+          "ctc_loss": 0.9915453195571899
+        },
+        {
+          "optimizer_updates": 3360,
+          "cer_percent": 28.64421844482422,
+          "ctc_loss": 0.9373875856399536
+        },
+        {
+          "optimizer_updates": 3480,
+          "cer_percent": 27.758085250854492,
+          "ctc_loss": 0.9003625512123108
+        },
+        {
+          "optimizer_updates": 3600,
+          "cer_percent": 28.466991424560547,
+          "ctc_loss": 0.9124857187271118
+        },
+        {
+          "optimizer_updates": 3720,
+          "cer_percent": 25.963668823242188,
+          "ctc_loss": 0.8603209257125854
+        },
+        {
+          "optimizer_updates": 3840,
+          "cer_percent": 26.096588134765625,
+          "ctc_loss": 0.8484781980514526
+        },
+        {
+          "optimizer_updates": 3960,
+          "cer_percent": 25.454143524169922,
+          "ctc_loss": 0.834111750125885
+        },
+        {
+          "optimizer_updates": 4080,
+          "cer_percent": 24.811697006225586,
+          "ctc_loss": 0.8185330629348755
+        },
+        {
+          "optimizer_updates": 4200,
+          "cer_percent": 24.67877769470215,
+          "ctc_loss": 0.8158969283103943
+        },
+        {
+          "optimizer_updates": 4320,
+          "cer_percent": 24.435091018676758,
+          "ctc_loss": 0.8125045895576477
+        },
+        {
+          "optimizer_updates": 4440,
+          "cer_percent": 24.700929641723633,
+          "ctc_loss": 0.8149148225784302
+        },
+        {
+          "optimizer_updates": 4560,
+          "cer_percent": 24.014177322387695,
+          "ctc_loss": 0.7963107824325562
+        },
+        {
+          "optimizer_updates": 4680,
+          "cer_percent": 23.39388656616211,
+          "ctc_loss": 0.797303318977356
+        },
+        {
+          "optimizer_updates": 4800,
+          "cer_percent": 23.593265533447266,
+          "ctc_loss": 0.7956244945526123
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/no_augmentation/evaluation/attempt-20261202T025558280641/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/no_augmentation/training/lightning_logs/version_0/events.out.tfevents.1796176799.a8eb85ecf8fa"
+    },
+    {
+      "id": "bilstm_4_40ep",
+      "condition": "BiLSTM-CTC",
+      "training_sessions": 4,
+      "training_emg_minutes": 68.12994166666667,
+      "training_budget": "40 epochs",
+      "optimizer_updates": 1280,
+      "trainable_parameters": 4135331,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 1282.333901261,
+      "best_checkpoint": "epoch=1-step=64.ckpt",
+      "validation": {
+        "cer_percent": 100.0,
+        "substitutions_percent": 0.0,
+        "insertions_percent": 0.0,
+        "deletions_percent": 100.0,
+        "ctc_loss": 5.26874303817749,
+        "predicted_to_reference_characters_ratio": 0.0
+      },
+      "test": {
+        "cer_percent": 100.0,
+        "substitutions_percent": 0.0,
+        "insertions_percent": 0.0,
+        "deletions_percent": 100.0,
+        "ctc_loss": 5.174209117889404,
+        "predicted_to_reference_characters_ratio": 0.0
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 32,
+          "cer_percent": 100.06645965576172,
+          "ctc_loss": 143.3931884765625
+        },
+        {
+          "optimizer_updates": 64,
+          "cer_percent": 100.0,
+          "ctc_loss": 5.26874303817749
+        },
+        {
+          "optimizer_updates": 96,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.576824188232422
+        },
+        {
+          "optimizer_updates": 128,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.5069215297698975
+        },
+        {
+          "optimizer_updates": 160,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.437455892562866
+        },
+        {
+          "optimizer_updates": 192,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3870153427124023
+        },
+        {
+          "optimizer_updates": 224,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3233134746551514
+        },
+        {
+          "optimizer_updates": 256,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.29227614402771
+        },
+        {
+          "optimizer_updates": 288,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2787373065948486
+        },
+        {
+          "optimizer_updates": 320,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2485101222991943
+        },
+        {
+          "optimizer_updates": 352,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.235710620880127
+        },
+        {
+          "optimizer_updates": 384,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2534573078155518
+        },
+        {
+          "optimizer_updates": 416,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1913812160491943
+        },
+        {
+          "optimizer_updates": 448,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1758506298065186
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1637167930603027
+        },
+        {
+          "optimizer_updates": 512,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1436960697174072
+        },
+        {
+          "optimizer_updates": 544,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1411240100860596
+        },
+        {
+          "optimizer_updates": 576,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.123298406600952
+        },
+        {
+          "optimizer_updates": 608,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1136515140533447
+        },
+        {
+          "optimizer_updates": 640,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.115865707397461
+        },
+        {
+          "optimizer_updates": 672,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.104883909225464
+        },
+        {
+          "optimizer_updates": 704,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.105196952819824
+        },
+        {
+          "optimizer_updates": 736,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.086219072341919
+        },
+        {
+          "optimizer_updates": 768,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0816073417663574
+        },
+        {
+          "optimizer_updates": 800,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0971357822418213
+        },
+        {
+          "optimizer_updates": 832,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.076800584793091
+        },
+        {
+          "optimizer_updates": 864,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0521373748779297
+        },
+        {
+          "optimizer_updates": 896,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.044705390930176
+        },
+        {
+          "optimizer_updates": 928,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0361485481262207
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0247793197631836
+        },
+        {
+          "optimizer_updates": 992,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0171046257019043
+        },
+        {
+          "optimizer_updates": 1024,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9836697578430176
+        },
+        {
+          "optimizer_updates": 1056,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.979142189025879
+        },
+        {
+          "optimizer_updates": 1088,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.978647470474243
+        },
+        {
+          "optimizer_updates": 1120,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.97267746925354
+        },
+        {
+          "optimizer_updates": 1152,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9542596340179443
+        },
+        {
+          "optimizer_updates": 1184,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.956007242202759
+        },
+        {
+          "optimizer_updates": 1216,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9479517936706543
+        },
+        {
+          "optimizer_updates": 1248,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.951338052749634
+        },
+        {
+          "optimizer_updates": 1280,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.950836181640625
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_data_efficiency_seed1501_40ep/train_4_sessions/evaluation/attempt-20261202T051631080468/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_data_efficiency_seed1501_40ep/train_4_sessions/training/lightning_logs/version_0/events.out.tfevents.1796187316.c13266ad6a7b"
+    },
+    {
+      "id": "bilstm_8_40ep",
+      "condition": "BiLSTM-CTC",
+      "training_sessions": 8,
+      "training_emg_minutes": 129.808425,
+      "training_budget": "40 epochs",
+      "optimizer_updates": 2440,
+      "trainable_parameters": 4135331,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 2164.401844068,
+      "best_checkpoint": "epoch=37-step=2318.ckpt",
+      "validation": {
+        "cer_percent": 99.1138687133789,
+        "substitutions_percent": 0.0,
+        "insertions_percent": 0.0,
+        "deletions_percent": 99.1138687133789,
+        "ctc_loss": 2.199629545211792,
+        "predicted_to_reference_characters_ratio": 0.008861312866210946
+      },
+      "test": {
+        "cer_percent": 99.1787338256836,
+        "substitutions_percent": 0.0,
+        "insertions_percent": 0.0,
+        "deletions_percent": 99.1787338256836,
+        "ctc_loss": 2.2215895652770996,
+        "predicted_to_reference_characters_ratio": 0.00821266174316404
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 61,
+          "cer_percent": 100.02215576171875,
+          "ctc_loss": 143.3834991455078
+        },
+        {
+          "optimizer_updates": 122,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.9248485565185547
+        },
+        {
+          "optimizer_updates": 183,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3780903816223145
+        },
+        {
+          "optimizer_updates": 244,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3203113079071045
+        },
+        {
+          "optimizer_updates": 305,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3191583156585693
+        },
+        {
+          "optimizer_updates": 366,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3500170707702637
+        },
+        {
+          "optimizer_updates": 427,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2608561515808105
+        },
+        {
+          "optimizer_updates": 488,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2247331142425537
+        },
+        {
+          "optimizer_updates": 549,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1761720180511475
+        },
+        {
+          "optimizer_updates": 610,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1538095474243164
+        },
+        {
+          "optimizer_updates": 671,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1381402015686035
+        },
+        {
+          "optimizer_updates": 732,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1090922355651855
+        },
+        {
+          "optimizer_updates": 793,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.148538589477539
+        },
+        {
+          "optimizer_updates": 854,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0643062591552734
+        },
+        {
+          "optimizer_updates": 915,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0462796688079834
+        },
+        {
+          "optimizer_updates": 976,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0157864093780518
+        },
+        {
+          "optimizer_updates": 1037,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9441580772399902
+        },
+        {
+          "optimizer_updates": 1098,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.960716485977173
+        },
+        {
+          "optimizer_updates": 1159,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9055614471435547
+        },
+        {
+          "optimizer_updates": 1220,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.881791353225708
+        },
+        {
+          "optimizer_updates": 1281,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8565351963043213
+        },
+        {
+          "optimizer_updates": 1342,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.828648805618286
+        },
+        {
+          "optimizer_updates": 1403,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.819716215133667
+        },
+        {
+          "optimizer_updates": 1464,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.80629825592041
+        },
+        {
+          "optimizer_updates": 1525,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.815520763397217
+        },
+        {
+          "optimizer_updates": 1586,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.6774168014526367
+        },
+        {
+          "optimizer_updates": 1647,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.6361050605773926
+        },
+        {
+          "optimizer_updates": 1708,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.5574374198913574
+        },
+        {
+          "optimizer_updates": 1769,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.4646854400634766
+        },
+        {
+          "optimizer_updates": 1830,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.4746601581573486
+        },
+        {
+          "optimizer_updates": 1891,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.385953187942505
+        },
+        {
+          "optimizer_updates": 1952,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.331502914428711
+        },
+        {
+          "optimizer_updates": 2013,
+          "cer_percent": 99.93354034423828,
+          "ctc_loss": 2.313403367996216
+        },
+        {
+          "optimizer_updates": 2074,
+          "cer_percent": 99.91138458251953,
+          "ctc_loss": 2.289139986038208
+        },
+        {
+          "optimizer_updates": 2135,
+          "cer_percent": 99.75631713867188,
+          "ctc_loss": 2.249945640563965
+        },
+        {
+          "optimizer_updates": 2196,
+          "cer_percent": 99.4461669921875,
+          "ctc_loss": 2.223442554473877
+        },
+        {
+          "optimizer_updates": 2257,
+          "cer_percent": 99.53478240966797,
+          "ctc_loss": 2.213740825653076
+        },
+        {
+          "optimizer_updates": 2318,
+          "cer_percent": 99.1138687133789,
+          "ctc_loss": 2.199629545211792
+        },
+        {
+          "optimizer_updates": 2379,
+          "cer_percent": 99.1138687133789,
+          "ctc_loss": 2.199583053588867
+        },
+        {
+          "optimizer_updates": 2440,
+          "cer_percent": 99.2246322631836,
+          "ctc_loss": 2.196594476699829
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_data_efficiency_seed1501_40ep/train_8_sessions/evaluation/attempt-20261202T055307158199/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_data_efficiency_seed1501_40ep/train_8_sessions/training/lightning_logs/version_0/events.out.tfevents.1796188626.c13266ad6a7b"
+    },
+    {
+      "id": "bilstm_4_4800",
+      "condition": "BiLSTM-CTC",
+      "training_sessions": 4,
+      "training_emg_minutes": 68.12994166666667,
+      "training_budget": "4,800 updates",
+      "optimizer_updates": 4800,
+      "trainable_parameters": 4135331,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 3935.306538492,
+      "best_checkpoint": "epoch=146-step=4680.ckpt",
+      "validation": {
+        "cer_percent": 31.346920013427734,
+        "substitutions_percent": 18.453699111938477,
+        "insertions_percent": 3.1236155033111572,
+        "deletions_percent": 9.76960563659668,
+        "ctc_loss": 1.0394062995910645,
+        "predicted_to_reference_characters_ratio": 0.9335400986671447
+      },
+      "test": {
+        "cer_percent": 31.14328956604004,
+        "substitutions_percent": 19.948129653930664,
+        "insertions_percent": 2.9176571369171143,
+        "deletions_percent": 8.277502059936523,
+        "ctc_loss": 1.0173238515853882,
+        "predicted_to_reference_characters_ratio": 0.9464015507698059
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 120,
+          "cer_percent": 100.08861541748047,
+          "ctc_loss": 143.377197265625
+        },
+        {
+          "optimizer_updates": 240,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.4560022354125977
+        },
+        {
+          "optimizer_updates": 360,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.3712785243988037
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2976932525634766
+        },
+        {
+          "optimizer_updates": 600,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2350680828094482
+        },
+        {
+          "optimizer_updates": 720,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.174673080444336
+        },
+        {
+          "optimizer_updates": 840,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.143768787384033
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.121696710586548
+        },
+        {
+          "optimizer_updates": 1080,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0775198936462402
+        },
+        {
+          "optimizer_updates": 1200,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.0773651599884033
+        },
+        {
+          "optimizer_updates": 1320,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9830923080444336
+        },
+        {
+          "optimizer_updates": 1440,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.914562225341797
+        },
+        {
+          "optimizer_updates": 1560,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.8856966495513916
+        },
+        {
+          "optimizer_updates": 1680,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.7654998302459717
+        },
+        {
+          "optimizer_updates": 1800,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.691941738128662
+        },
+        {
+          "optimizer_updates": 1920,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.4914605617523193
+        },
+        {
+          "optimizer_updates": 2040,
+          "cer_percent": 99.33540344238281,
+          "ctc_loss": 2.3489251136779785
+        },
+        {
+          "optimizer_updates": 2160,
+          "cer_percent": 93.79707336425781,
+          "ctc_loss": 2.214235782623291
+        },
+        {
+          "optimizer_updates": 2280,
+          "cer_percent": 90.71776580810547,
+          "ctc_loss": 2.0471911430358887
+        },
+        {
+          "optimizer_updates": 2400,
+          "cer_percent": 85.26805114746094,
+          "ctc_loss": 1.8862982988357544
+        },
+        {
+          "optimizer_updates": 2520,
+          "cer_percent": 78.3562240600586,
+          "ctc_loss": 1.7637814283370972
+        },
+        {
+          "optimizer_updates": 2640,
+          "cer_percent": 64.24457550048828,
+          "ctc_loss": 1.616241455078125
+        },
+        {
+          "optimizer_updates": 2760,
+          "cer_percent": 51.838722229003906,
+          "ctc_loss": 1.4997546672821045
+        },
+        {
+          "optimizer_updates": 2880,
+          "cer_percent": 45.34780502319336,
+          "ctc_loss": 1.42787766456604
+        },
+        {
+          "optimizer_updates": 3000,
+          "cer_percent": 42.334957122802734,
+          "ctc_loss": 1.3924479484558105
+        },
+        {
+          "optimizer_updates": 3120,
+          "cer_percent": 42.93309783935547,
+          "ctc_loss": 1.322136640548706
+        },
+        {
+          "optimizer_updates": 3240,
+          "cer_percent": 38.9233512878418,
+          "ctc_loss": 1.250213384628296
+        },
+        {
+          "optimizer_updates": 3360,
+          "cer_percent": 36.68586730957031,
+          "ctc_loss": 1.2122544050216675
+        },
+        {
+          "optimizer_updates": 3480,
+          "cer_percent": 36.552947998046875,
+          "ctc_loss": 1.167970061302185
+        },
+        {
+          "optimizer_updates": 3600,
+          "cer_percent": 36.3757209777832,
+          "ctc_loss": 1.1909376382827759
+        },
+        {
+          "optimizer_updates": 3720,
+          "cer_percent": 35.378822326660156,
+          "ctc_loss": 1.125704050064087
+        },
+        {
+          "optimizer_updates": 3840,
+          "cer_percent": 34.35976791381836,
+          "ctc_loss": 1.0915024280548096
+        },
+        {
+          "optimizer_updates": 3960,
+          "cer_percent": 33.229949951171875,
+          "ctc_loss": 1.0893731117248535
+        },
+        {
+          "optimizer_updates": 4080,
+          "cer_percent": 32.85334396362305,
+          "ctc_loss": 1.0989922285079956
+        },
+        {
+          "optimizer_updates": 4200,
+          "cer_percent": 32.210899353027344,
+          "ctc_loss": 1.0628682374954224
+        },
+        {
+          "optimizer_updates": 4320,
+          "cer_percent": 32.16659164428711,
+          "ctc_loss": 1.0590226650238037
+        },
+        {
+          "optimizer_updates": 4440,
+          "cer_percent": 32.16659164428711,
+          "ctc_loss": 1.0522774457931519
+        },
+        {
+          "optimizer_updates": 4560,
+          "cer_percent": 31.479841232299805,
+          "ctc_loss": 1.043444037437439
+        },
+        {
+          "optimizer_updates": 4680,
+          "cer_percent": 31.346920013427734,
+          "ctc_loss": 1.0394062995910645
+        },
+        {
+          "optimizer_updates": 4800,
+          "cer_percent": 31.43553352355957,
+          "ctc_loss": 1.0398271083831787
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_matched_steps_seed1501_4800steps/train_4_sessions/evaluation/attempt-20261202T205100204440/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_matched_steps_seed1501_4800steps/train_4_sessions/training/lightning_logs/version_0/events.out.tfevents.1796240728.bfa6355bcfb9"
+    },
+    {
+      "id": "bilstm_8_4800",
+      "condition": "BiLSTM-CTC",
+      "training_sessions": 8,
+      "training_emg_minutes": 129.808425,
+      "training_budget": "4,800 updates",
+      "optimizer_updates": 4800,
+      "trainable_parameters": 4135331,
+      "gpu": "NVIDIA T4",
+      "seed": 1501,
+      "training_command_seconds": 3952.1413176470005,
+      "best_checkpoint": "epoch=78-step=4800.ckpt",
+      "validation": {
+        "cer_percent": 29.929109573364258,
+        "substitutions_percent": 16.12760353088379,
+        "insertions_percent": 2.5254762172698975,
+        "deletions_percent": 11.276030540466309,
+        "ctc_loss": 0.9595347046852112,
+        "predicted_to_reference_characters_ratio": 0.9124944567680359
+      },
+      "test": {
+        "cer_percent": 29.933002471923828,
+        "substitutions_percent": 18.737842559814453,
+        "insertions_percent": 2.550248622894287,
+        "deletions_percent": 8.644909858703613,
+        "ctc_loss": 0.9383893013000488,
+        "predicted_to_reference_characters_ratio": 0.9390533876419067
+      },
+      "validation_trace": [
+        {
+          "optimizer_updates": 120,
+          "cer_percent": 100.06645965576172,
+          "ctc_loss": 143.36866760253906
+        },
+        {
+          "optimizer_updates": 240,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.452523946762085
+        },
+        {
+          "optimizer_updates": 360,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.313624143600464
+        },
+        {
+          "optimizer_updates": 480,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.305138349533081
+        },
+        {
+          "optimizer_updates": 600,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.2907612323760986
+        },
+        {
+          "optimizer_updates": 720,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.197378396987915
+        },
+        {
+          "optimizer_updates": 840,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.1487035751342773
+        },
+        {
+          "optimizer_updates": 960,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.104051351547241
+        },
+        {
+          "optimizer_updates": 1080,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.089418888092041
+        },
+        {
+          "optimizer_updates": 1200,
+          "cer_percent": 100.0,
+          "ctc_loss": 3.086940288543701
+        },
+        {
+          "optimizer_updates": 1320,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.977454662322998
+        },
+        {
+          "optimizer_updates": 1440,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.922935724258423
+        },
+        {
+          "optimizer_updates": 1560,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.9036948680877686
+        },
+        {
+          "optimizer_updates": 1680,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.824092149734497
+        },
+        {
+          "optimizer_updates": 1800,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.749124526977539
+        },
+        {
+          "optimizer_updates": 1920,
+          "cer_percent": 100.0,
+          "ctc_loss": 2.5371124744415283
+        },
+        {
+          "optimizer_updates": 2040,
+          "cer_percent": 98.60433959960938,
+          "ctc_loss": 2.3693771362304688
+        },
+        {
+          "optimizer_updates": 2160,
+          "cer_percent": 93.64200592041016,
+          "ctc_loss": 2.2663955688476562
+        },
+        {
+          "optimizer_updates": 2280,
+          "cer_percent": 88.56889343261719,
+          "ctc_loss": 2.086845636367798
+        },
+        {
+          "optimizer_updates": 2400,
+          "cer_percent": 86.66371154785156,
+          "ctc_loss": 1.9274611473083496
+        },
+        {
+          "optimizer_updates": 2520,
+          "cer_percent": 73.32742309570312,
+          "ctc_loss": 1.75404691696167
+        },
+        {
+          "optimizer_updates": 2640,
+          "cer_percent": 66.79220581054688,
+          "ctc_loss": 1.6600395441055298
+        },
+        {
+          "optimizer_updates": 2760,
+          "cer_percent": 52.06025695800781,
+          "ctc_loss": 1.5429195165634155
+        },
+        {
+          "optimizer_updates": 2880,
+          "cer_percent": 48.75941467285156,
+          "ctc_loss": 1.3910584449768066
+        },
+        {
+          "optimizer_updates": 3000,
+          "cer_percent": 44.173683166503906,
+          "ctc_loss": 1.3037943840026855
+        },
+        {
+          "optimizer_updates": 3120,
+          "cer_percent": 41.537437438964844,
+          "ctc_loss": 1.269075632095337
+        },
+        {
+          "optimizer_updates": 3240,
+          "cer_percent": 39.38856887817383,
+          "ctc_loss": 1.214904546737671
+        },
+        {
+          "optimizer_updates": 3360,
+          "cer_percent": 36.043418884277344,
+          "ctc_loss": 1.146588921546936
+        },
+        {
+          "optimizer_updates": 3480,
+          "cer_percent": 34.31546401977539,
+          "ctc_loss": 1.0904814004898071
+        },
+        {
+          "optimizer_updates": 3600,
+          "cer_percent": 34.337615966796875,
+          "ctc_loss": 1.0973494052886963
+        },
+        {
+          "optimizer_updates": 3720,
+          "cer_percent": 33.805938720703125,
+          "ctc_loss": 1.0539246797561646
+        },
+        {
+          "optimizer_updates": 3840,
+          "cer_percent": 33.58440399169922,
+          "ctc_loss": 1.0703576803207397
+        },
+        {
+          "optimizer_updates": 3960,
+          "cer_percent": 31.457687377929688,
+          "ctc_loss": 1.0101488828659058
+        },
+        {
+          "optimizer_updates": 4080,
+          "cer_percent": 31.058927536010742,
+          "ctc_loss": 1.0172460079193115
+        },
+        {
+          "optimizer_updates": 4200,
+          "cer_percent": 30.682321548461914,
+          "ctc_loss": 0.9819869995117188
+        },
+        {
+          "optimizer_updates": 4320,
+          "cer_percent": 30.46078872680664,
+          "ctc_loss": 0.9773302674293518
+        },
+        {
+          "optimizer_updates": 4440,
+          "cer_percent": 30.21710205078125,
+          "ctc_loss": 0.9680557250976562
+        },
+        {
+          "optimizer_updates": 4560,
+          "cer_percent": 30.660167694091797,
+          "ctc_loss": 0.9761089086532593
+        },
+        {
+          "optimizer_updates": 4680,
+          "cer_percent": 30.394329071044922,
+          "ctc_loss": 0.9669325351715088
+        },
+        {
+          "optimizer_updates": 4800,
+          "cer_percent": 29.929109573364258,
+          "ctc_loss": 0.9595347046852112
+        }
+      ],
+      "evaluation_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_matched_steps_seed1501_4800steps/train_8_sessions/evaluation/attempt-20261202T194452382000/results.json",
+      "validation_trace_source": "https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_matched_steps_seed1501_4800steps/train_8_sessions/training/lightning_logs/version_0/events.out.tfevents.1796236746.bfa6355bcfb9"
+    }
+  ]
+}
