@@ -1,0 +1,16 @@
+{
+  "val_metrics": [
+    {
+      "val/loss": 2.199629545211792,
+      "val/CER": 99.1138687133789,
+      "val/IER": 99.1138687133789,
+      "val/DER": 0.0,
+      "val/SER": 0.0
+    }
+  ],
+  "test_metrics": [],
+  "best_checkpoint": "/content/drive/MyDrive/247A/emg_keystroke_prediction/member3_data_efficiency/69bd674262e6_seed1501_40ep_bs32/train_8_sessions/training/checkpoints/epoch=37-step=2318.ckpt",
+  "mode": "train",
+  "seed": 1501,
+  "is_performance_result": true
+}
