@@ -1,0 +1,24 @@
+{
+  "val_metrics": [
+    {
+      "val/loss": 0.9591293334960938,
+      "val/CER": 27.04918098449707,
+      "val/IER": 8.55117416381836,
+      "val/DER": 2.281790018081665,
+      "val/SER": 16.216217041015625
+    }
+  ],
+  "test_metrics": [
+    {
+      "test/loss": 0.9848448038101196,
+      "test/CER": 28.35530662536621,
+      "test/IER": 7.67235803604126,
+      "test/DER": 2.269289016723633,
+      "test/SER": 18.413658142089844
+    }
+  ],
+  "best_checkpoint": "",
+  "mode": "evaluate",
+  "seed": 1501,
+  "is_performance_result": true
+}

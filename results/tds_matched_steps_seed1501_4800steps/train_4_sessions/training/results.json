@@ -1,0 +1,17 @@
+{
+  "val_metrics": [
+    {
+      "val/loss": 1.410416603088379,
+      "val/CER": 35.423126220703125,
+      "val/IER": 13.801506042480469,
+      "val/DER": 3.8989808559417725,
+      "val/SER": 17.722640991210938
+    }
+  ],
+  "test_metrics": [],
+  "best_checkpoint": "/home/XiaoDing/tds_efficiency/logs/tds-matched-4800/train_4_sessions/training/checkpoints/epoch=138-step=4440.ckpt",
+  "optimizer_steps": 4800,
+  "mode": "train",
+  "seed": 1501,
+  "is_performance_result": true
+}

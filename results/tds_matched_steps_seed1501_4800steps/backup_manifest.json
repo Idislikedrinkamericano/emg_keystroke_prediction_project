@@ -1,0 +1,17 @@
+{
+  "archive": "tds_ablation_backup.tar.gz",
+  "bytes": 235491064,
+  "sha256": "6dc6db5312e52c10e643a6017599471200335fdff58c7584e78e80f1c6a399ca",
+  "selected_checkpoints": [
+    {
+      "train_sessions": 4,
+      "archive_member": "tds_efficiency/logs/tds-matched-4800/train_4_sessions/training/checkpoints/epoch=138-step=4440.ckpt",
+      "sha256": "4beaaf0c94c7ee7584d92d10b288cc060953eaf01aa0a4dbf4dad102c082dd95"
+    },
+    {
+      "train_sessions": 8,
+      "archive_member": "tds_efficiency/logs/tds-matched-4800/train_8_sessions/training/checkpoints/epoch=66-step=4080.ckpt",
+      "sha256": "b373e9b0ef7ea355cbdd56c2e45bfcb923ecaf6cd5e5573d8e74a202fc03ec75"
+    }
+  ]
+}

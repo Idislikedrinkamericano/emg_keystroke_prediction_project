@@ -1,0 +1,1 @@
+Learning rates agree with the original full-data TDS run at all 4,800 updates.

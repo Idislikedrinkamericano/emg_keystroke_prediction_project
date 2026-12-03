@@ -1,0 +1,38 @@
+[
+  {
+    "train_sessions": 4,
+    "train_emg_minutes": 68.12994166666667,
+    "optimizer_steps": 4800,
+    "bilstm_validation_cer_percent": 31.346920013427734,
+    "bilstm_test_cer_percent": 31.14328956604004,
+    "tds_validation_cer_percent": 35.423126220703125,
+    "tds_test_cer_percent": 36.22217559814453,
+    "tds_selected_step": 4440,
+    "tds_train_seconds": 1825.4371436789997,
+    "tds_provenance": "train_4_sessions/evaluation/results.json"
+  },
+  {
+    "train_sessions": 8,
+    "train_emg_minutes": 129.808425,
+    "optimizer_steps": 4800,
+    "bilstm_validation_cer_percent": 29.929109573364258,
+    "bilstm_test_cer_percent": 29.933002471923828,
+    "tds_validation_cer_percent": 27.04918098449707,
+    "tds_test_cer_percent": 28.35530662536621,
+    "tds_selected_step": 4080,
+    "tds_train_seconds": 1818.3005784849997,
+    "tds_provenance": "train_8_sessions/evaluation/results.json"
+  },
+  {
+    "train_sessions": 16,
+    "train_emg_minutes": 256.14329166666664,
+    "optimizer_steps": 4800,
+    "bilstm_validation_cer_percent": 29.530349731445312,
+    "bilstm_test_cer_percent": 28.571428298950195,
+    "tds_validation_cer_percent": 22.817899703979492,
+    "tds_test_cer_percent": 24.854116439819336,
+    "tds_selected_step": 4320,
+    "tds_train_seconds": 1787.6774654590001,
+    "tds_provenance": "../tds_89335547_seed1501_40ep/measured_metrics.json"
+  }
+]

@@ -6,7 +6,7 @@
 
 ## Completed experiments
 
-All reported runs use course subject `89335547`. The full-data TDS baseline, default BiLSTM, and BiLSTM without training augmentation achieved held-out test CERs of 24.85%, 28.57%, and 25.68%, respectively. For the BiLSTM comparison at 4,800 optimizer updates, the 4-, 8-, and 16-session conditions achieved 31.14%, 29.93%, and 28.57% test CER.
+All reported runs use course subject `89335547`. The full-data TDS baseline, default BiLSTM, and BiLSTM without training augmentation achieved held-out test CERs of 24.85%, 28.57%, and 25.68%, respectively. At 4,800 optimizer updates, TDS achieved test CERs of 36.22%, 28.36%, and 24.85% with 4, 8, and 16 training sessions. BiLSTM achieved 31.14%, 29.93%, and 28.57% on the same subsets.
 
 | Material | Results | Reproduce |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ All reported runs use course subject `89335547`. The full-data TDS baseline, def
 | Full-data BiLSTM and ablations | [Metrics and run records](results/README.md) | [Colab notebook](247A_Member2_BiLSTM.ipynb) |
 | Data efficiency at 40 epochs | [Metrics and run records](results/member3_data_efficiency_seed1501_40ep/README.md) | [Colab notebook](247A_Member3_Data_Efficiency.ipynb) |
 | Data efficiency at 4,800 updates | [Metrics and run records](results/member3_matched_steps_seed1501_4800steps/README.md) | [Colab notebook](247A_Member3_Data_Efficiency_4800_Steps.ipynb) |
+| TDS data efficiency and comparison with BiLSTM | [Metrics and learning curves](results/tds_matched_steps_seed1501_4800steps/README.md) | [Training and evaluation commands](results/tds_matched_steps_seed1501_4800steps/README.md) |
 | Report materials | [Methods, figures, error analysis, and source data](results/report_materials/README.md) | |
 
 ## Overview
