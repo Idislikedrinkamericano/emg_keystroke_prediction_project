@@ -22,7 +22,7 @@ The course TDS-CTC baseline achieved the lowest held-out test CER at **24.85%**.
 
 The default BiLSTM's test CER is **3.72 percentage points** above TDS. Disabling augmentation reduces the BiLSTM's test CER by **2.90 points**, leaving a **0.82-point** gap to TDS. This joint ablation measures the effect of the augmentation bundle in a single run. Testing its components individually or repeating the run across seeds would be necessary to estimate component effects or run-to-run variation.
 
-## Data efficiency
+## BiLSTM data efficiency under two training budgets
 
 | Training sessions | EMG minutes | Updates at 40 epochs | Validation / test CER at 40 epochs | Validation / test CER at 4,800 updates |
 | ---: | ---: | ---: | ---: | ---: |
@@ -38,6 +38,31 @@ Under the matched schedule and update budget, 4 and 8 sessions are **2.57** and 
 
 ![Validation CER by optimizer updates](validation_cer_by_updates.svg)
 
+## TDS and BiLSTM at 4,800 updates
+
+Both models use the same nested training subsets, validation session, and
+held-out test session. Each reduced-data run follows its full-data learning-rate
+schedule by optimizer update, validates every 120 updates, and selects the
+lowest-validation-CER checkpoint for testing. The 16-session rows reuse the
+full-data runs, which completed 4,800 updates in 40 epochs.
+
+| Training sessions | EMG minutes | TDS validation CER | TDS test CER | BiLSTM validation CER | BiLSTM test CER |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 68.13 | 35.42% | 36.22% | 31.35% | 31.14% |
+| 8 | 129.81 | 27.05% | 28.36% | 29.93% | 29.93% |
+| 16 | 256.14 | 22.82% | 24.85% | 29.53% | 28.57% |
+
+TDS had the lower test CER with 8 and 16 sessions. With 4 sessions, BiLSTM
+had the lower test CER by **5.08 percentage points**. From 16 to 4 sessions,
+test CER increased by **11.37 points for TDS** and **2.57 points for BiLSTM**.
+This smaller increase measures BiLSTM's lower sensitivity to reduced training
+data on this subject and these subsets.
+
+![TDS and BiLSTM test CER by training sessions](../tds_matched_steps_seed1501_4800steps/cer_vs_training_sessions.png)
+
+[Comparison CSV](../tds_matched_steps_seed1501_4800steps/summary.csv) ·
+[Run records and reproduction commands](../tds_matched_steps_seed1501_4800steps/README.md)
+
 ## Error analysis and metric convention
 
 | Full-data condition | Substitutions | Insertions | Deletions |
@@ -51,12 +76,20 @@ The metric implementation calls `Levenshtein.editops(prediction.text, target.tex
 
 The unidirectional full-data run and the 4-session fixed-epoch run returned empty held-out decoded text, as established by 100% reference-to-prediction deletions and zero insertions or substitutions. The 8-session fixed-epoch output length was about 0.82% of the reference, derived from the net difference between insertions and deletions. The unidirectional result also coincides with a reduction in parameter count, so the comparison alone does not isolate the effect of removing future context. The largest component of the no-augmentation gain over default BiLSTM was the reduction in substitution errors, approximately **2.03 percentage points**.
 
+For TDS at 4,800 updates, reducing the training set from 16 to 4 sessions
+increased test deletions by **6.68 percentage points** and substitutions by
+**4.65 points**. Insertions rose by 0.04 points. Deletions contributed the
+largest share of the 11.37-point CER increase.
+[Full-data evaluation](../tds_89335547_seed1501_40ep/evaluation/results.json) ·
+[4-session evaluation](../tds_matched_steps_seed1501_4800steps/train_4_sessions/evaluation/results.json)
+
 ## Source records and limitations
 
 - [TDS reproduction](https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/tree/baseline/tds-reproduction/results/tds_89335547_seed1501_40ep)
 - [Full-data BiLSTM and ablations](https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/summary.json)
 - [Fixed-epoch data efficiency](https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_data_efficiency_seed1501_40ep/summary.json)
 - [Matched-update data efficiency](https://github.com/Idislikedrinkamericano/emg_keystroke_prediction_project/blob/bilstm/results/member3_matched_steps_seed1501_4800steps/summary.json)
+- [TDS matched-update data efficiency](../tds_matched_steps_seed1501_4800steps/README.md)
 - [Machine-readable metrics and validation traces](report_data.json)
 
-All headline values are from one subject and one seed. The test set comprises one held-out session. The data-efficiency comparison uses one set of nested subsets and reuses one full-training run.
+All headline values are from one subject and one seed. The test set comprises one held-out session. The data-efficiency comparisons use one set of nested subsets and reuse the full-data run for each model.
