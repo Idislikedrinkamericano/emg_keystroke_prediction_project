@@ -1,0 +1,42 @@
+{
+  "scope": "Synthetic CPU model/CTC checks, not held-out dataset re-evaluation",
+  "models": {
+    "tds": {
+      "parameters": 5293315,
+      "output_shape": [
+        36,
+        2,
+        99
+      ],
+      "finite_loss": 43.12328338623047,
+      "finite_gradients": true
+    },
+    "bilstm": {
+      "parameters": 4135331,
+      "output_shape": [
+        160,
+        2,
+        99
+      ],
+      "finite_loss": 229.661376953125,
+      "finite_gradients": true
+    },
+    "unidirectional": {
+      "parameters": 2008739,
+      "output_shape": [
+        160,
+        2,
+        99
+      ],
+      "finite_loss": 229.34364318847656,
+      "finite_gradients": true
+    }
+  },
+  "bilstm_padding_invariance": true,
+  "raw_IER_is_reference_deletion": true,
+  "lr_schedule": {
+    "updates_compared": 4800,
+    "max_absolute_difference": 2.168404344971009e-19,
+    "reference": "lightning-bolts 0.7.0 LinearWarmupCosineAnnealingLR"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "checks_passed": [
+    "member3_data_efficiency_seed1501_40ep: nested subsets, correct sizes, no held-out overlap",
+    "member3_matched_steps_seed1501_4800steps: nested subsets, correct sizes, no held-out overlap",
+    "Fixed-epoch and matched-update protocols use identical manifests",
+    "20 evaluation split records: CER equals error-component sum",
+    "BiLSTM data-efficiency summaries agree with original evaluation records",
+    "TDS data-efficiency summary agrees with original evaluation records"
+  ],
+  "scope": "Archived-result consistency audit; not independent dataset/checkpoint re-evaluation.",
+  "checkpoint_files_in_package": 0,
+  "metric_convention": "Reference to prediction: insertion=raw DER, deletion=raw IER."
+}
