@@ -4,6 +4,10 @@
 
 **Team Members:** Yanran Lu, Jing Li, Hongnan Huang, Xiaoding Shao
 
+## Final preparation
+
+The revised report is in [`report/`](report/) ([PDF](report/main.pdf), [Overleaf source ZIP](report/overleaf_source.zip)), with final verification commands in [the reproduction guide](docs/FINAL_REPRODUCTION.md) and the [status record](docs/FINAL_STATUS.md). See [AI usage](docs/AI_USAGE.md) and [contributions](docs/CONTRIBUTIONS.md) for the confirmed disclosure and responsibilities. Original evaluation outputs remain unchanged; [standardized error metrics](results/submission_audit/reference_to_prediction_metrics.csv) use reference-to-prediction insertion/deletion names.
+
 ## Completed experiments
 
 All reported runs use course subject `89335547`. The full-data TDS baseline, default BiLSTM, and BiLSTM without training augmentation achieved held-out test CERs of 24.85%, 28.57%, and 25.68%, respectively. At 4,800 optimizer updates, TDS achieved test CERs of 36.22%, 28.36%, and 24.85% with 4, 8, and 16 training sessions. BiLSTM achieved 31.14%, 29.93%, and 28.57% on the same subsets.
@@ -29,26 +33,7 @@ Our main focus is to experiment with different deep learning architectures, comp
 
 ## Project Goals
 
-The project has two main parts.
-
-**1. Comparing Neural Network Architectures**
-
-We'll start with the TDS (Time-Depth Separable) baseline model provided by the course and use it as a reference for our experiments.
-
-From there, we'll implement at least one recurrent architecture, such as an LSTM or GRU, and compare its results against the baseline. We may also explore other architectures depending on our progress.
-
-**2. Exploring What Affects Model Performance**
-
-Besides comparing architectures, we want to look at how different experimental choices affect prediction accuracy.
-
-Some directions we're considering include:
-
-- Reducing the number of sEMG recording channels
-- Changing the amount of training data
-- Experimenting with data preprocessing or augmentation
-- Adjusting the sampling rate
-
-We'll narrow these down as we begin working with the dataset and baseline code.
+We compared the course TDS baseline with BiLSTM and unidirectional LSTM, tested the complete training augmentation bundle, and studied training-data efficiency on nested 4/8/16-session subsets. Both fixed-epoch and matched-update results are archived. Channel-count and sampling-rate experiments were not pursued.
 
 ## Dataset
 
@@ -67,11 +52,11 @@ We won't upload the raw dataset to this repository.
 
 ## Evaluation
 
-We'll evaluate our models using **Character Error Rate (CER)**, which measures how many character-level mistakes a model makes compared with the actual typed text.
+We evaluate our models using **Character Error Rate (CER)**, which measures how many character-level mistakes a model makes compared with the actual typed text.
 
 CER accounts for substitutions, deletions, and insertions. Lower CER means better performance.
 
-We'll use the provided training, validation, and test splits, with the validation set used for model selection and the test set reserved for final evaluation.
+We use the provided training, validation, and test splits, with the validation set used for model selection and the test set reserved for final evaluation.
 
 ## Getting Started
 
