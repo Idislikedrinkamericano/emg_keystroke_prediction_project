@@ -1,0 +1,151 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[final]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,amsmath,graphicx,hyperref}
+\hypersetup{hidelinks}
+\title{How Architecture and Training Data Affect\\Keystroke Decoding from Wrist sEMG}
+\author{Yanran Lu, Jing Li, Hongnan Huang, Xiaoding Shao\\
+University of California, Los Angeles\\ECE C247A: Neural Networks and Deep Learning}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare time-depth separable convolutional (TDS) and recurrent CTC models for single-subject wrist-sEMG keystroke decoding. On the course data split, TDS achieves 24.85\% test character error rate (CER), compared with 28.57\% for a two-layer bidirectional LSTM (BiLSTM). Disabling the training augmentation bundle improves BiLSTM to 25.68\%. We also study nested subsets of 4, 8, and 16 training sessions. Fixed 40-epoch training yields nearly 100\% CER on the smaller BiLSTM subsets, which receive fewer optimizer updates. Under a matched 4,800-update budget and the full-data learning-rate schedule, four-session BiLSTM reaches 31.14\% CER and outperforms TDS at 36.22\%; TDS remains better with eight or sixteen sessions. These single-seed results show why optimization effort must be reported alongside data availability, and suggest an architecture-dependent response to limited training data.
+\end{abstract}
+
+\section{Introduction}
+Our study asks two questions about the course emg2qwerty baseline: how does replacing its convolutional temporal encoder with recurrence affect decoding, and how does that comparison change when fewer training recordings are available? The first question tests a different temporal inductive bias. The second matters when collecting labeled recordings is costly and a decoder must learn from a limited set of sessions.
+
+A data-efficiency comparison also needs a clear definition of training effort. Forty epochs on four sessions contain fewer optimizer updates than forty epochs on sixteen sessions. With CTC, a model must learn useful representations and frame-to-character alignments; a smaller optimization budget can leave predictions dominated by blanks. Consequently, poor performance at a fixed epoch count need not establish that the available recordings are insufficient.
+
+Using the course subject and split from emg2qwerty~\cite{sivakumar2024,course}, we make three contributions:
+\begin{itemize}
+\item Compare the TDS baseline with a two-layer BiLSTM using a shared frontend, CTC objective, and held-out evaluation protocol; examine unidirectional recurrence and a joint augmentation ablation.
+\item Compare fixed-epoch and matched-update training on identical nested subsets, showing that the near-100\% CER of reduced-data BiLSTM runs is substantially reduced when their optimization budget changes.
+\item Analyze architecture-dependent data sensitivity and character error types, while distinguishing measured effects from hypotheses about their causes.
+\end{itemize}
+
+\section{Methods}
+\subsection{Data and signal representation}
+We use subject \texttt{89335547}, with 32 sEMG channels from two 16-electrode wristbands sampled at 2,000 Hz. The official split contains sixteen training sessions, one validation session, and one held-out test session. No session is reassigned. Fixed nested subsets contain 4, 8, or 16 training sessions, selected using seed 1501. Their recorded durations are 68.13, 129.81, and 256.14 minutes: 26.60\%, 50.68\%, and 100\% of the full training duration, respectively. Session-count fractions are 25\%, 50\%, and 100\%; these should not be confused with duration fractions. Exact session IDs are archived in the subset manifest.
+
+Both architectures use the course log-spectrogram frontend with a 64-sample FFT and 16-sample hop. Training windows contain 8,000 raw samples (4 s), with 1,800 samples of preceding context and 200 of following context. Spectrogram normalization and rotation-invariant per-wrist MLPs with 384 output features per wrist precede the temporal encoder. Sharing these components focuses the comparison on temporal encoding rather than a different signal representation. The recurrent implementation packs variable-length sequences in multi-example batches so that backward recurrence does not process trailing padding.
+
+\subsection{Models and ablations}
+The baseline temporal encoder has four TDS blocks with 24 convolution channels each and kernel width 32, giving an effective receptive field of 125 spectrogram steps. The BiLSTM has two recurrent layers and 256 hidden units per direction, followed by a framewise classifier. Its 4,135,331 trainable parameters include the shared frontend and classifier. Bidirectionality is appropriate for this offline task, where the complete input window is available.
+
+We test two additional recurrent conditions. The unidirectional LSTM keeps two layers and 256 hidden units, but has 2,008,739 parameters. Thus, it changes both temporal direction and capacity; it does not isolate bidirectionality alone. The no-augmentation condition retains the BiLSTM architecture while jointly disabling training-window jitter, random band rotation, temporal alignment jitter, and SpecAugment. The deterministic rotation-invariant MLP remains part of the architecture. This ablation measures the bundle's combined effect, not the contribution of each transformation.
+
+\subsection{Training, selection, and evaluation}
+Models train from scratch using CTC~\cite{graves2006ctc}. Full-data experiments use seed 1501, batch size 32, Adam with peak learning rate $10^{-3}$, ten warmup epochs starting at $10^{-8}$, and cosine decay toward $10^{-6}$. Training lasts forty epochs, corresponding to 4,800 updates on the full dataset. We select the checkpoint with the lowest validation CER and evaluate it using greedy CTC decoding without an external language model. Testing processes the whole held-out session with batch size one. Test results do not select checkpoints or hyperparameters.
+
+We report character error rate as
+\begin{equation}
+\mathrm{CER}=100\frac{S+D+I}{N},
+\end{equation}
+where $N$ is the number of reference characters and $S,D,I$ are reference-to-prediction substitutions, deletions, and insertions. The inherited implementation computes edit operations in the reverse direction, from prediction to reference. We therefore use its raw \texttt{IER} for reference-to-prediction deletions and raw \texttt{DER} for insertions. CER and substitutions are unaffected. Original logs are preserved, and the reporting conversion is explicit.
+
+For data efficiency, the initial protocol fixes forty epochs, producing 1,280, 2,440, and 4,800 updates for 4, 8, and 16 sessions. The second protocol fixes 4,800 updates and replays the full-data learning-rate schedule by optimizer update. Reduced-data models validate every 120 updates. Each architecture uses the same nested subsets and held-out sessions. Full-data rows reuse their original runs rather than representing additional independent trials.
+
+TDS runs used an NVIDIA L4; recurrent runs used an NVIDIA T4 through Colab. We do not infer relative training speed from wall-clock times across these different devices. The full-data TDS checkpoint was selected at update 4,320 (epoch 36); all forty training epochs were completed.
+
+\section{Results}
+\subsection{Architecture and augmentation}
+\begin{table}[t]
+\centering
+\caption{Full-data comparison. CER values are percentages; all runs use seed 1501.}
+\label{tab:architecture}
+\begin{tabular}{lrrr}\toprule
+Model & Parameters & Validation CER & Test CER\\\midrule
+TDS-CTC & 5,293,315 & 22.82 & 24.85\\
+BiLSTM-CTC & 4,135,331 & 29.53 & 28.57\\
+BiLSTM, no augmentation & 4,135,331 & 23.39 & 25.68\\
+Unidirectional LSTM & 2,008,739 & 100.00 & 100.00\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:architecture} shows that TDS achieves the best full-data test CER, 3.72 percentage points below default BiLSTM. Disabling the augmentation bundle improves BiLSTM by 2.90 points using unrounded measurements, leaving a 0.82-point gap to TDS. Validation CER also improves, from 29.53\% to 23.39\%. These comparisons support a configuration-specific result rather than a general superiority claim: model capacities are not matched, and each condition uses one subject and one seed.
+
+The unidirectional model reaches 100\% CER. Its selected checkpoint is early, at update 240. This is a recorded failure to obtain useful decoding under this setup, rather than evidence that unidirectional recurrence cannot solve the task. Further tuning and capacity controls would be needed to separate alignment-learning failure from architecture effects.
+
+\subsection{Character error decomposition}
+\begin{table}[t]
+\centering
+\caption{Test errors as percentages of reference characters, converted to the reference-to-prediction convention. Rounding can make component sums differ from CER by 0.01.}
+\label{tab:errors}
+\begin{tabular}{lrrr}\toprule
+Model & Substitution & Insertion & Deletion\\\midrule
+TDS & 16.47 & 2.51 & 5.88\\
+BiLSTM & 18.61 & 2.55 & 7.41\\
+BiLSTM, no augmentation & 16.58 & 2.25 & 6.85\\
+Unidirectional LSTM & 0.00 & 0.00 & 100.00\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:errors} shows that TDS improves mainly on substitutions and deletions relative to default BiLSTM, with similar insertion rates. Removing augmentation reduces BiLSTM substitutions by about 2.03 points, the largest component of its improvement. The unidirectional result consists entirely of reference-to-prediction deletions, consistent with empty decoded output. This distinction matters: an alignment failure that omits every character is different from a decoder producing many incorrect characters.
+
+\subsection{Training-data efficiency}
+\begin{table}[t]
+\centering
+\caption{Test CER under fixed epochs and matched updates. The last two columns use 4,800 updates; full-data results are reused.}
+\label{tab:efficiency}
+\begin{tabular}{rrrrr}\toprule
+Sessions & EMG min & BiLSTM, 40 epochs & BiLSTM, 4,800 & TDS, 4,800\\\midrule
+4 & 68.13 & 100.00 & 31.14 & 36.22\\
+8 & 129.81 & 99.18 & 29.93 & 28.36\\
+16 & 256.14 & 28.57 & 28.57 & 24.85\\\bottomrule
+\end{tabular}
+\end{table}
+
+At forty epochs, the four- and eight-session BiLSTM models reach 100.00\% and 99.18\% test CER. The four-session result has 100\% deletion error; the eight-session output is also extremely short. Since the reduced subsets receive only 1,280 and 2,440 updates, these outcomes confound data availability with optimization effort.
+
+Under 4,800 updates, the same subsets reach 31.14\% and 29.93\% BiLSTM test CER (Table~\ref{tab:efficiency}). Their selected-checkpoint validation CERs are 31.35\% and 29.93\%. Relative to the full-data reference, test CER increases by only 2.57 and 1.36 points. The dramatic improvement shows that near-100\% fixed-epoch CER does not establish that these subsets contain no useful learning signal.
+
+The matched-update TDS results are 36.22\%, 28.36\%, and 24.85\% test CER for 4, 8, and 16 sessions; validation CERs are 35.42\%, 27.05\%, and 22.82\%. TDS outperforms BiLSTM with eight and sixteen sessions, but the ranking reverses with four sessions: BiLSTM is better by 5.08 points. Reducing sixteen sessions to four increases TDS test CER by 11.37 points, compared with 2.57 for BiLSTM (Figure~\ref{fig:efficiency}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\linewidth]{cer_vs_training_sessions.png}
+\caption{Architecture comparison with 4,800 optimizer updates, the same nested subsets, and validation-based checkpoint selection. These are single-run measurements without confidence intervals.}
+\label{fig:efficiency}
+\end{figure}
+
+\section{Discussion}
+\paragraph{Optimization budget changes the interpretation.}
+Fixing epochs is a valid practical budget, but it does not isolate data amount when batches per epoch change. CTC training can remain blank-dominated before learning useful alignments. Our error patterns and the large matched-budget improvement are consistent with insufficient optimization contributing to the fixed-epoch failures. However, matching updates also changes the learning-rate trajectory experienced by the reduced-data runs and repeats their examples more frequently. We cannot attribute the improvement exclusively to update count, scheduling, or example repetition.
+
+\paragraph{The architecture crossover is narrow evidence.}
+BiLSTM loses less accuracy across these selected subsets, while TDS gives better full-data accuracy. Different temporal representations may respond differently to fewer recordings, but the crossover could also depend on session composition, parameter count, or optimization. One four-session comparison does not establish that BiLSTM is generally more data-efficient. A stronger follow-up would repeat the nested-subset experiment across seeds and subset selections, keeping the update and schedule controls explicit.
+
+\paragraph{Error types help localize the loss of accuracy.}
+For TDS, reducing sixteen sessions to four increases deletions by 6.68 points, substitutions by 4.65 points, and insertions by about 0.04 points. Omitting reference characters contributes most to the 11.37-point deterioration. Measuring blank probabilities and decoded lengths during training would help test whether this reflects blank dominance; our aggregate error counts alone do not identify its mechanism.
+
+\paragraph{Augmentation should be checked for each architecture.}
+The improvement from removing augmentation suggests that the inherited bundle is not automatically beneficial for this recurrent configuration. Temporal or spatial perturbations could disrupt patterns the recurrent model uses, or the bundle might need different training settings. These are hypotheses. Removing four transformations together cannot identify which transformation causes the effect, whether interactions matter, or whether the improvement persists across seeds.
+
+\paragraph{Limitations and reproducibility.}
+All headline results use one participant, one seed, one nested subset selection, and one test session. We cannot estimate statistical uncertainty or cross-user generalization. The unidirectional ablation changes parameter count, and hardware differs between architecture runs. Archived configs, session manifests, evaluation records, and commands support provenance. A final local consistency audit checks the recorded metrics and split definitions; it is distinct from independently rerunning held-out inference on the original data and checkpoints. Model weights are stored separately from Git, and their retrieval is documented rather than assumed to be part of the code archive.
+
+\section{Conclusion}
+TDS achieves the lowest full-data test CER at 24.85\%, while disabling augmentation improves BiLSTM from 28.57\% to 25.68\%. Matching training updates changes the reduced-data interpretation substantially: four-session BiLSTM reaches 31.14\% rather than 100\% CER and outperforms TDS under that condition. The most defensible lesson is methodological: report data availability together with optimizer updates, learning-rate schedules, and checkpoint selection. The architecture crossover is a useful single-subject observation that needs repeated trials before broader claims.
+
+\clearpage
+\section*{Contribution Statement}
+The following describes project responsibilities, including AI-assisted work rather than implying that all code and prose were manually authored.
+\begin{itemize}
+\item \textbf{Xiaoding Shao:} TDS baseline reproduction and related experiment work; BiLSTM implementation and full-data training workflow.
+\item \textbf{Hongnan Huang:} Shared data pipeline, BiLSTM integration and debugging, ablation work, and fixed-epoch and matched-update training-data-efficiency analysis.
+\item \textbf{Yanran Lu:} Character error analysis, reproducibility checks, figures, and report integration.
+\item \textbf{Jing Li:} Final project preparation, coordination of code and result checks, reproduction documentation, report condensation, and submission packaging with AI assistance.
+\end{itemize}
+
+\section*{AI Usage Statement}
+We used AI-assisted tools, including OpenAI ChatGPT/Codex, to support implementation and experiment scripting, debugging, analysis of recorded outputs, and report drafting, editing, and polishing. Human contributors directed the work and adjusted the generated materials. The reported experimental results come from the archived training and evaluation outputs. All authors remain responsible for understanding, validating, and explaining the submitted methods, code, experiments, and results, including AI-assisted content.
+
+\begin{thebibliography}{9}
+\bibitem{sivakumar2024} V. Sivakumar et al. \emph{emg2qwerty: A Large Dataset with Baselines for Touch Typing Using Surface Electromyography}. 2024. \url{https://arxiv.org/abs/2410.20081}.
+\bibitem{graves2006ctc} A. Graves, S. Fern\'andez, F. Gomez, and J. Schmidhuber. Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks. \emph{ICML}, 2006.
+\bibitem{course} UCLA ECE C147A/C247A Course Staff. Course emg2qwerty baseline implementation. Fall 2026. \url{https://github.com/Calvin-Pang/emg2qwerty}.
+\end{thebibliography}
+\end{document}
